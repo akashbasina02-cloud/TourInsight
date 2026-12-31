@@ -32,7 +32,7 @@ export function canDelete(entity, record, user) {
 
 export function makeRecord(data, user, extra = {}) {
   const t = now();
-  return { id: id(), created_date: t, updated_date: t, created_by_id: user?.id || null, ...data, ...extra };
+  return { ...data, ...extra, id: id(), created_date: t, updated_date: t, created_by_id: user?.id || null };
 }
 
 export function matches(record, query = {}) {
