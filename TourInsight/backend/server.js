@@ -8,7 +8,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { mutateDb, readDb, publicUser } from './lib/store.js';
-import { COOKIE_NAME, clearSession, issueToken, otpCode, otpHash, optionalUser, randomToken, requireUser, safeReturnTo, setSession, tokenHash, verifyToken } from './lib/auth.js';
+import { clearSession, issueToken, otpCode, otpHash, optionalUser, randomToken, requireUser, safeReturnTo, setSession, tokenHash, verifyToken } from './lib/auth.js';
 import { canCreate, canDelete, canRead, canUpdate, ENTITY_NAMES, id, makeRecord, matches, now, sortRows } from './lib/entities.js';
 import { sendMail } from './lib/mail.js';
 import { chatAssistant } from './functions/chatAssistant.js';
@@ -164,5 +164,5 @@ if (fs.existsSync(dist)) {
   app.get('*', (req,res,next)=>{ if(req.path.startsWith('/api/'))return next(); res.sendFile(path.join(dist,'index.html')); });
 }
 
-app.use((err,req,res,next)=>{ console.error(err); res.status(500).json({error:'Internal server error'}); });
+app.use((err,req,res,_next)=>{ console.error(err); res.status(500).json({error:'Internal server error'}); });
 app.listen(PORT,()=>console.log(`TourInsight server listening on http://localhost:${PORT}`));
