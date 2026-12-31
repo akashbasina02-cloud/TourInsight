@@ -1,0 +1,12 @@
+# Dependencies and generated build files
+node_modules/
+dist/
+coverage/
+*.log
+# Private local configuration
+.env
+.env.*
+!.env.example
+# Local runtime data
+TourInsight/backend/data/
+.DS_Store

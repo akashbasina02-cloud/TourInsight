@@ -1,0 +1,58 @@
+# TourInsight
+
+**Smart, Safe & Personalized Travel Companion** · Smart India Hackathon project (Travel & Tourism)
+
+[![React](https://img.shields.io/badge/Frontend-React-149ECA?style=for-the-badge&logo=react&logoColor=white)](TourInsight/src) [![Node](https://img.shields.io/badge/API-Node.js%20%2F%20Express-339933?style=for-the-badge&logo=node.js&logoColor=white)](TourInsight/backend) [![Maps](https://img.shields.io/badge/Maps-MapLibre-3B82F6?style=for-the-badge)](TourInsight/src/components) [![Docs](https://img.shields.io/badge/View-Documentation-7C3AED?style=for-the-badge)](TourInsight/README.md)
+
+A full-stack prototype bringing destination discovery, itinerary and budget planning, interactive maps, nearby essentials, weather, guides, safety guidance and offline trip information into one workflow.
+
+![Itinerary planning](TourInsight/TourInsight_Images/screenshots/itinerary-overview.png)
+
+## Project highlights
+
+| Module | Implementation |
+|---|---|
+| Plan | Personalized deterministic day-wise itinerary, estimated INR budget and editable stops |
+| Explore | MapLibre, OpenFreeMap, OSRM route geometry and country explorer |
+| Travel support | Open-Meteo forecast snapshots, OpenStreetMap nearby services and geocoding |
+| Assistant | Optional Gemini integration with rule-based fallback; explicit confirmation before itinerary changes |
+| Offline | Downloadable standalone HTML pack with saved itinerary, budget, map snapshot and emergency information |
+| Accounts | Email/password, OTP verification, password reset, optional Google sign-in, JSON persistence |
+
+## Run locally
+
+Node.js 20+ recommended. Clone the repository, open the nested app, prepare local environment and run:
+
+```bash
+git clone https://github.com/akashbasina02-cloud/TourInsight.git
+cd TourInsight/TourInsight
+cp .env.example .env
+# Set a unique JWT_SECRET in .env
+npm ci
+npm run dev
+```
+
+On Windows PowerShell use `Copy-Item .env.example .env` instead of `cp`. Frontend: http://localhost:5173; API: http://localhost:8787. Without optional SMTP credentials, local OTP/reset messages appear in the backend terminal. Without Gemini, the assistant uses deterministic rules. Never commit `.env`.
+
+```bash
+npm run build
+npm start
+npm test
+npm run lint
+```
+
+The Express API serves the Vite build if `dist/` exists. Production requires durable storage, HTTPS, reviewed authentication, provider policies and stronger abuse protections. See [verification notes](TourInsight/VERIFICATION.md). Verified 1 January 2027: npm install, production build, strict lint and six focused backend regression tests passed. Local HTTP smoke checks passed for the built application and API health route. Tests cover record ownership, query helpers, OTP format, safe return URLs and production default-secret rejection; external service flows and complete browser interaction remain unverified.
+
+## Architecture
+
+React/Vite UI → Express API → JSON-backed development store. Public mapping, geocoding, weather and image providers supply travel data; Gemini is optional. Budget values are estimates, the risk indicator is heuristic (not a certified safety assessment), and offline data is a saved snapshot rather than live services.
+
+[Full documentation](TourInsight/README.md) • [Frontend](TourInsight/src) • [API](TourInsight/backend) • [Screenshots](TourInsight/TourInsight_Images/screenshots)
+
+| Map | Offline travel pack |
+|---|---|
+| ![Map](TourInsight/TourInsight_Images/screenshots/map.png) | ![Offline trip pack](TourInsight/TourInsight_Images/screenshots/offline-pack.png) |
+
+Future scope: booking and payments, live SOS, advanced offline routing and multilingual access. These are proposals, not shipped features.
+
+**Portfolio:** [Basina Akash](https://github.com/akashbasina02-cloud).
