@@ -1,8 +1,10 @@
 # TourInsight
 
+> **Start here.** The complete runnable app, source code and technical README are inside the [TourInsight application folder](TourInsight/README.md). You can review the overview below without opening another folder.
+
 **Smart, Safe & Personalized Travel Companion** · Smart India Hackathon project (Travel & Tourism)
 
-[![React](https://img.shields.io/badge/Frontend-React-149ECA?style=for-the-badge&logo=react&logoColor=white)](TourInsight/src) [![Node](https://img.shields.io/badge/API-Node.js%20%2F%20Express-339933?style=for-the-badge&logo=node.js&logoColor=white)](TourInsight/backend) [![Maps](https://img.shields.io/badge/Maps-MapLibre-3B82F6?style=for-the-badge)](TourInsight/src/components) [![Docs](https://img.shields.io/badge/View-Documentation-7C3AED?style=for-the-badge)](TourInsight/README.md)
+[![React](https://img.shields.io/badge/Frontend-React-149ECA?style=for-the-badge&logo=react&logoColor=white)](TourInsight/src) [![Node](https://img.shields.io/badge/API-Node.js%20%2F%20Express-339933?style=for-the-badge&logo=node.js&logoColor=white)](TourInsight/backend) [![Maps](https://img.shields.io/badge/Maps-MapLibre-3B82F6?style=for-the-badge)](TourInsight/src/components) [![Docs](https://img.shields.io/badge/Open-Application%20README-7C3AED?style=for-the-badge)](TourInsight/README.md) [![Verification](https://img.shields.io/badge/Build%20%2B%20Tests-Verified-16A085?style=for-the-badge)](TourInsight/VERIFICATION.md)
 
 A full-stack prototype bringing destination discovery, itinerary and budget planning, interactive maps, nearby essentials, weather, guides, safety guidance and offline trip information into one workflow.
 
@@ -47,7 +49,7 @@ The Express API serves the Vite build if `dist/` exists. Production requires dur
 
 React/Vite UI → Express API → JSON-backed development store. Public mapping, geocoding, weather and image providers supply travel data; Gemini is optional. Budget values are estimates, the risk indicator is heuristic (not a certified safety assessment), and offline data is a saved snapshot rather than live services.
 
-[Full documentation](TourInsight/README.md) • [Frontend](TourInsight/src) • [API](TourInsight/backend) • [Screenshots](TourInsight/TourInsight_Images/screenshots)
+[Application folder](TourInsight) • [Technical documentation](TourInsight/README.md) • [Frontend](TourInsight/src) • [API](TourInsight/backend) • [Tests](TourInsight/tests) • [Screenshots](TourInsight/TourInsight_Images/screenshots)
 
 | Map | Offline travel pack |
 |---|---|
