@@ -32,7 +32,7 @@ function esc(s) {
 
 /* SVG snapshot of a day's route, projected from real stop coordinates where available
    (clearly a saved snapshot — not a live map), with schematic fallback. */
-export function buildSvgDayMap(dayNumber, stops, destination) {
+export function buildSvgDayMap(dayNumber, stops, _destination) {
   const mapped = (stops || []).filter((s) => s.day_number === dayNumber && s.lat != null && s.lon != null);
   if (mapped.length >= 2) {
     const lats = mapped.map((s) => s.lat);
