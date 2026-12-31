@@ -10,13 +10,13 @@ export default function NearbyView({ trip }) {
   const [radius, setRadius] = useState(5000); const [category, setCategory] = useState('all');
   const [result, setResult] = useState(() => lat != null && lon != null ? readCachedNearby(lat, lon, radius) : null);
   const [loading, setLoading] = useState(false); const [error, setError] = useState('');
-  const load = async () => {
+  const load = React.useCallback(async () => {
     if (lat == null || lon == null) return;
     setLoading(true); setError('');
     try { setResult(await fetchNearbyEssentials(lat, lon, radius)); } catch (e) { setError(e.message || 'Nearby lookup failed'); }
     finally { setLoading(false); }
-  };
-  React.useEffect(() => { if (lat != null && lon != null) load(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [radius, lat, lon]);
+  }, [lat, lon, radius]);
+  React.useEffect(() => { if (lat != null && lon != null) load(); }, [lat, lon, load]);
   const items = useMemo(() => (result?.items || []).map((x)=>({ ...x, distance:haversineKm(lat,lon,x.lat,x.lon) })).filter((x)=>category==='all'||x.category===category).sort((a,b)=>a.distance-b.distance).slice(0,50), [result, category, lat, lon]);
   const loc = splitLocation(trip.destination);
   if (lat == null || lon == null) return <div className="rounded-2xl bg-card p-6 text-sm text-muted-foreground shadow-xl">Destination coordinates are unavailable, so nearby essentials cannot be searched yet.</div>;
