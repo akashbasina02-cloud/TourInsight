@@ -1,529 +1,200 @@
-<p align="center">
-  <img src="icoin/icon.png" width="280" alt="TourInsight Logo">
-</p>
-# TourInsight — Smart, Safe & Personalized Travel Companion
+<div align="center">
 
-TourInsight is a full-stack travel-planning prototype built with React, Vite, Tailwind CSS, MapLibre, OpenStreetMap services, a lightweight Node/Express backend, and an optional Gemini-powered travel assistant.
-## 🌍 About TourInsight
+<img src="TourInsight_Images/icoin/icon.png" width="150" alt="TourInsight logo"/>
 
-**TourInsight — Smart, Safe & Personalized Travel Companion** is a travel-tech platform developed as part of our Smart India Hackathon project.
+# TourInsight
 
-The main objective of TourInsight is to reduce the complexity of travel planning by bringing important travel services into one platform. Instead of using multiple applications for itinerary planning, maps, weather, budget estimation, safety information, nearby services, guides, and travel assistance, TourInsight connects them through a single travel workflow.
+### Smart, Safe & Personalized Travel Companion
 
-The traveller provides details such as destination, travel dates, number of travellers, budget, interests, preferred transport, hotel preference, and guide requirements. TourInsight then uses this information to create a personalized trip plan and provide useful travel assistance throughout the journey.
+**Plan smart · Travel informed · Explore more**
 
----
-## 🎯 Problem We Are Solving
+[![React](https://img.shields.io/badge/React-Frontend-149ECA?style=for-the-badge&logo=react&logoColor=white)](src)
+[![Node.js](https://img.shields.io/badge/Node.js-Express%20API-339933?style=for-the-badge&logo=node.js&logoColor=white)](backend)
+[![MapLibre](https://img.shields.io/badge/MapLibre-Interactive%20Maps-7C3AED?style=for-the-badge)](src/components/TripMap.jsx)
+[![Tests](https://img.shields.io/badge/Verification-6%20Tests%20Passed-16A085?style=for-the-badge)](VERIFICATION.md)
 
-Travellers often depend on several different platforms for:
+[Overview](#overview) · [Screens](#application-preview) · [Architecture](#architecture) · [Run locally](#run-locally) · [Verification](#verification)
 
-- Destination research
-- Trip planning
-- Budget estimation
-- Maps and navigation
-- Weather information
-- Nearby hospitals and emergency services
-- Local guide information
-- Safety assistance
-- Offline travel information
+</div>
 
-This creates a fragmented and time-consuming travel experience.
+![TourInsight home screen](TourInsight_Images/screenshots/home.png)
 
-**TourInsight** aims to bring these essential travel services together through one intelligent, personalized, and easy-to-use travel companion.
+## Overview
 
----
+TourInsight is a full-stack travel-planning prototype developed as part of a Smart India Hackathon project. It brings destination discovery, personalized itinerary planning, estimated budgets, maps, weather, nearby essentials, guide discovery, safety guidance and offline trip information into one coordinated workflow.
 
-## 🚀 Key Features
+**Project context:** Travel & Tourism · Software · Problem statement SIH26204.
 
-- 🌍 Interactive World Explorer
-- ✨ Smart personalized trip planning
-- 📅 Day-wise itinerary generation
-- 💰 Travel budget estimation
-- 🗺️ Interactive trip maps and routes
-- 🌦️ Weather information
-- 🏥 Nearby hospitals, police stations, pharmacies, ATMs, restaurants, hotels, and other essentials
-- 🛡️ Travel safety assistance and emergency information
-- 👨‍💼 Local guide discovery and reviews
-- 🤖 Context-aware AI travel assistant
-- 📦 Offline Trip Pack
-- 📆 Calendar export
-- ⭐ Traveller feedback system
-- 👤 Personal trip dashboard
+| Capability | What the application does |
+|---|---|
+| Explore | Select countries and destinations on an interactive world map |
+| Plan | Build a deterministic day-wise itinerary from dates, travellers, interests and preferences |
+| Budget | Estimate transport, accommodation, meals, activities and guide expenses in INR |
+| Navigate | Plot numbered stops with MapLibre and OSRM route geometry; straight-line fallback |
+| Prepare | Fetch weather snapshots, nearby essentials and helpful travel information |
+| Assist | Optional Gemini assistant with deterministic fallback and confirmation before trip modifications |
+| Travel offline | Export a standalone HTML trip pack with saved information and a rule-based assistant |
+| Manage | Save trips privately, handle account flows, review guides and export calendar events |
 
----
+Estimates and safety indicators are planning aids, not live bookings or certified safety assessments.
 
-## 🤖 Intelligent Travel Assistance
+## Application preview
 
-TourInsight includes a **context-aware AI travel assistant** that understands the traveller's current trip information.
+The following images are recorded project screenshots kept in [TourInsight_Images](TourInsight_Images/screenshots).
 
-The assistant can help users with:
+| Discover | Personalize |
+|:---:|:---:|
+| ![World explorer](TourInsight_Images/screenshots/world-explorer.png) | ![Planner](TourInsight_Images/screenshots/planner.png) |
+| **Interactive world explorer** | **Personalized trip planner** |
 
-- Itinerary-related questions
-- Budget information
-- Safety guidance
-- Travel activities
-- Saved places
-- Trip-related assistance
-- Proposed itinerary modifications
+| Organize | Navigate |
+|:---:|:---:|
+| ![Itinerary](TourInsight_Images/screenshots/itinerary-overview.png) | ![Trip route](TourInsight_Images/screenshots/map.png) |
+| **Day-wise itinerary** | **Interactive route map** |
 
-For itinerary modifications, TourInsight follows a human-controlled workflow:
+| Budget | Stay informed |
+|:---:|:---:|
+| ![Budget](TourInsight_Images/screenshots/budget.png) | ![Safety](TourInsight_Images/screenshots/safety.png) |
+| **Estimated travel expenses** | **Safety guidance** |
 
-**AI Suggests → Traveller Confirms → Trip Updates**
+<details>
+<summary>More screenshots: nearby essentials, assistant, offline pack and itinerary details</summary>
 
-This ensures that important changes are not made automatically without the traveller's approval.
+| Nearby services | Contextual assistant |
+|:---:|:---:|
+| ![Nearby essentials](TourInsight_Images/screenshots/nearby.png) | ![Assistant](TourInsight_Images/screenshots/ai-assistant.png) |
 
----
+| Offline pack preparation | Standalone downloaded pack |
+|:---:|:---:|
+| ![Offline ready](TourInsight_Images/screenshots/offline-trip-ready.png) | ![Offline pack](TourInsight_Images/screenshots/offline-pack.png) |
 
-## 📦 Offline Travel Support
+| Itinerary detail | Stop close-up |
+|:---:|:---:|
+| ![Itinerary details](TourInsight_Images/screenshots/itinerary-details.png) | ![Itinerary close-up](TourInsight_Images/screenshots/itinerary-closeup.png) |
 
-Internet connectivity may become weak or completely unavailable while travelling, especially in remote, rural, hill, or coastal areas.
+</details>
 
-TourInsight therefore provides an **Offline Trip Pack** that can contain saved trip information such as:
+## Architecture
 
-- Complete itinerary
-- Budget snapshot
-- Emergency contacts
-- Saved weather information
-- Nearby essentials
-- Destination information
-- Saved route/map snapshot
-- Offline travel assistant
-
-The offline assistant works using information already saved with the trip and does not depend on live internet services.
-
-This allows important travel information to remain available even when network connectivity is unavailable.
-
----
-
-## 🔮 Future Scope
-
-Future versions of TourInsight can be expanded with:
-
-- ✈️ Flight booking
-- 🚆 Train booking
-- 🚌 Bus booking
-- 🏨 Hotel booking
-- 🎟️ Tourist attraction ticket booking
-- 💳 Secure payment integration
-- ⛓️ Blockchain-based ticket verification
-- 🔐 Tamper-resistant booking records
-- 🆘 Live SOS location sharing
-- 🗣️ Multilingual voice assistant
-- 🗺️ Advanced offline interactive maps
-- 👥 Real-time crowd information
-- ♿ Accessibility-based travel personalization
-- 🌱 Sustainable travel recommendations
-- 🥽 AR-based tourism assistance
-
-### ⛓️ Blockchain Vision
-
-Blockchain can be introduced in future versions of TourInsight for:
-
-- Secure ticket verification
-- Prevention of duplicate or fake tickets
-- Tamper-resistant booking records
-- Trusted transaction records
-- Improved trust between travellers and travel service providers
-
----
-
-## 📸 Application Preview
-
-The following screenshots demonstrate the major modules and working features of the **TourInsight** platform.
-
-<p align="center">
-  <img src="TourInsight_Images/icoin/icon.png" width="300" alt="TourInsight Logo">
-</p>
-
-<p align="center">
-  <b>TourInsight — Smart, Safe & Personalized Travel Companion</b><br>
-  <i>Plan Smart • Travel Safe • Explore More</i>
-</p>
-
----
-
-### 🏠 TourInsight Home
-
-The landing page introduces the TourInsight platform and provides quick access to trip planning, the World Explorer, saved trips, and travel assistance.
-
-![TourInsight Home](TourInsight_Images/screenshots/home.png)
-
----
-
-### 🌍 Interactive World Explorer
-
-Travellers can explore countries on an interactive world map, discover popular tourist destinations, and directly use a selected place as their trip destination.
-
-![World Explorer](TourInsight_Images/screenshots/world-explorer.png)
-
----
-
-### ✨ Smart Trip Planner
-
-The planner collects important traveller context including starting location, destination, date, trip duration, transport mode, interests, travel style, budget, number of travellers, and additional travel preferences.
-
-![Smart Trip Planner](TourInsight_Images/screenshots/planner.png)
-
----
-
-### 📅 Personalized Day-wise Itinerary
-
-TourInsight generates a structured itinerary divided into individual travel days and stops.
-
-Each stop can include timing, activity information, destination images, and useful travel guidance.
-
-![Personalized Itinerary](TourInsight_Images/screenshots/itinerary-overview.png)
-
-### 🗓️ Detailed Itinerary Stops
-
-Travellers can view and manage individual itinerary stops and add additional activities to their travel plan.
-
-![Itinerary Details](TourInsight_Images/screenshots/itinerary-details.png)
-
----
-
-### 🗺️ Interactive Trip Map
-
-Trip locations are displayed as numbered markers on an interactive map.
-
-Travellers can switch between different trip days and visualize the route between itinerary locations.
-
-![Interactive Trip Map](TourInsight_Images/screenshots/map.png)
-
----
-
-### 💰 Smart Budget Estimation
-
-TourInsight provides a planning estimate for major trip expenses including transportation, accommodation, food, local transportation, activities, and other expected costs.
-
-Budget values are presented as **planning estimates** rather than live booking prices.
-
-![Budget Estimation](TourInsight_Images/screenshots/budget.png)
-
----
-
-### 🛡️ Travel Safety Assistance
-
-The safety module provides emergency contact information, travel tips, and a heuristic trip-risk indicator based on available trip context.
-
-It is intended as travel-planning guidance and not as a certified safety assessment.
-
-![Travel Safety](TourInsight_Images/screenshots/safety.png)
-
----
-
-### 🏥 Nearby Essentials
-
-TourInsight can search for useful services around the traveller's destination, including:
-
-- Hospitals
-- Police stations
-- Pharmacies
-- ATMs
-- Banks
-- Fuel stations
-- Restaurants
-- Cafés
-- Hotels
-- Railway stations
-
-![Nearby Essentials](TourInsight_Images/screenshots/nearby.png)
-
----
-
-### 🤖 TourInsight AI Assistant
-
-The contextual travel assistant can answer questions about the current trip and help travellers understand their itinerary, saved places, budget, and other trip information.
-
-For itinerary-changing requests, the assistant proposes the change before applying it.
-
-![TourInsight AI Assistant](TourInsight_Images/screenshots/ai-assistant.png)
-
----
-
-### 📦 Offline Trip Pack
-
-TourInsight allows travellers to generate and download a standalone offline trip pack containing important saved information for their journey.
-
-![Offline Trip Ready](TourInsight_Images/screenshots/offline-trip-ready.png)
-
----
-
-### 📴 Offline Travel Experience
-
-The downloaded trip pack can be opened without internet connectivity and provides access to saved trip information and the offline TourInsight assistant.
-
-Live maps, fresh weather information, and online AI features require reconnection.
-
-![Offline Trip Pack](TourInsight_Images/screenshots/offline-pack.png)
-
----
-
-## 💡 Project Vision
-
-TourInsight is designed around a simple idea:
-
-> **The best travel platform is not the one that simply provides the most information. It is the one that understands the traveller, adapts to their journey, and keeps important travel information accessible when they need it most.**
-
-Our goal is to create a unified travel companion that supports the traveller through the complete journey:
-
-**Explore → Plan → Personalize → Travel → Assist → Stay Safe → Give Feedback → Improve**
-
-
-## What is included
-
-- Interactive world explorer with country selection.
-- Personalized trip planner with origin, destination, date, days, travellers, transport, interests, pace, hotel preference, budget, women/girls travelling context, and optional guide estimate.
-- Deterministic day-wise itinerary generation.
-- Planning-budget breakdown in INR.
-- MapLibre trip map with numbered stops and OSRM driving routes, with straight-line fallback.
-- Nearby essentials from OpenStreetMap Overpass with local caching.
-- Weather snapshot via Open-Meteo.
-- Guide discovery, selection, reviews, and rating recalculation.
-- Safety overview and India emergency contacts.
-- Online trip assistant with optional Gemini integration and Confirm/Cancel itinerary edits.
-- Offline trip pack: local snapshot + downloadable standalone HTML containing itinerary, route snapshot, images where available, budget, weather snapshot, emergency contacts, and a rule-based offline assistant.
-- Calendar `.ics` export.
-- Private dashboard for saved trips.
-- Email/password auth, email OTP verification, password reset, and optional Google sign-in.
-- Wikipedia/Wikimedia destination image lookup with server and device caching.
-
-## Project structure
-
-```text
-TourInsight/
-├── TourInsight_Images/
-│   ├── icoin/
-│   │   └── icon.png
-│   │
-│   ├── screenshots/
-│   │   ├── ai-assistant.png
-│   │   ├── budget.png
-│   │   ├── home.png
-│   │   ├── itinerary-closeup.png
-│   │   ├── itinerary-details.png
-│   │   ├── itinerary-overview.png
-│   │   ├── map.png
-│   │   ├── nearby.png
-│   │   ├── offline-pack.png
-│   │   ├── offline-trip-ready.png
-│   │   ├── planner.png
-│   │   ├── safety.png
-│   │   └── world-explorer.png
-│   │
-│   └── README_SNIPPET.md
-│
-├── backend/
-│   ├── functions/
-│   │   ├── chatAssistant.js
-│   │   ├── destinationImageLookup.js
-│   │   └── placeImageKey.js
-│   │
-│   ├── lib/
-│   │   ├── auth.js
-│   │   ├── entities.js
-│   │   ├── mail.js
-│   │   └── store.js
-│   │
-│   ├── schemas/
-│   │   ├── DestinationImage.json
-│   │   ├── Feedback.json
-│   │   ├── Guide.json
-│   │   ├── GuideReview.json
-│   │   ├── OfflinePack.json
-│   │   ├── Place.json
-│   │   ├── Trip.json
-│   │   ├── TripStop.json
-│   │   └── User.json
-│   │
-│   └── server.js
-│
-├── icoin/
-│   └── icon.png
-│
-├── pdf/
-│   └── 130384 (1).pdf
-│
-├── public/
-│   ├── manifest.json
-│   ├── tourinsight-fallback.svg
-│   └── tourinsight-favicon.svg
-│
-├── src/
-│   ├── api/
-│   │   └── appClient.js
-│   │
-│   ├── components/
-│   │   ├── planner/
-│   │   │   └── PlannerForm.jsx
-│   │   │
-│   │   ├── trip/
-│   │   │   ├── BudgetView.jsx
-│   │   │   ├── GuideView.jsx
-│   │   │   ├── ItineraryList.jsx
-│   │   │   ├── NearbyView.jsx
-│   │   │   └── SafetyView.jsx
-│   │   │
-│   │   ├── ui/
-│   │   │   ├── button.jsx
-│   │   │   ├── input-otp.jsx
-│   │   │   ├── input.jsx
-│   │   │   ├── label.jsx
-│   │   │   ├── skeleton.jsx
-│   │   │   ├── toaster.jsx
-│   │   │   └── use-toast.jsx
-│   │   │
-│   │   ├── world/
-│   │   │   └── CountryPanel.jsx
-│   │   │
-│   │   ├── AuthLayout.jsx
-│   │   ├── ChatBot.jsx
-│   │   ├── DestinationImage.jsx
-│   │   ├── GoogleIcon.jsx
-│   │   ├── ProtectedRoute.jsx
-│   │   ├── ScrollToTop.jsx
-│   │   ├── TopNav.jsx
-│   │   ├── TripMap.jsx
-│   │   ├── UserNotRegisteredError.jsx
-│   │   └── WorldMap.jsx
-│   │
-│   ├── hooks/
-│   │   ├── use-mobile.jsx
-│   │   └── use-size.jsx
-│   │
-│   ├── lib/
-│   │   ├── AuthContext.jsx
-│   │   ├── PageNotFound.jsx
-│   │   ├── authReturnTo.js
-│   │   ├── countryData.js
-│   │   ├── nearby.js
-│   │   ├── offlinePack.js
-│   │   ├── placeImages.js
-│   │   ├── query-client.js
-│   │   ├── stopGeo.js
-│   │   ├── tripEngine.js
-│   │   └── utils.js
-│   │
-│   ├── pages/
-│   │   ├── Dashboard.jsx
-│   │   ├── ForgotPassword.jsx
-│   │   ├── Home.jsx
-│   │   ├── Login.jsx
-│   │   ├── Register.jsx
-│   │   ├── ResetPassword.jsx
-│   │   └── TripResult.jsx
-│   │
-│   ├── utils/
-│   │   └── index.ts
-│   │
-│   ├── App.jsx
-│   ├── index.css
-│   └── main.jsx
-│
-├── README.md
-├── VERIFICATION.md
-├── components.json
-├── eslint.config.js
-├── index.html
-├── jsconfig.json
-├── package.json
-├── postcss.config.js
-├── tailwind.config.js
-└── vite.config.js
+```mermaid
+flowchart TD
+    A[React / Vite interface] --> B[Planner and trip engine]
+    A --> C[Express API]
+    B --> D[Itinerary, budget and calendar]
+    C --> E[Auth and entity services]
+    E --> F[Local JSON development store]
+    C --> G[Optional Gemini assistant]
+    B --> H[Map, geocoding and weather providers]
+    A --> I[Offline trip pack]
+    D --> I
+    H --> I
 ```
-# 🌍 TourInsight
-## Smart, Safe & Personalized Travel Companion
 
-**Plan Smart • Travel Safe • Explore More**
+| Layer | Technology / responsibility |
+|---|---|
+| UI | React, React Router, Tailwind CSS, Vite, TanStack Query |
+| Map | MapLibre, OpenFreeMap, OSRM and OpenStreetMap |
+| Trip engine | Itinerary, transport and budget estimates, geocoding, weather and calendar export |
+| Server | Express, JSON API, token-based authentication and ownership checks |
+| Storage | Local JSON development store created automatically |
+| Assistant | Optional Gemini, deterministic fallback and user-confirmed itinerary changes |
+| Offline | Browser snapshots and downloadable standalone HTML; no live offline map tiles |
 
-TourInsight is an intelligent travel platform that combines
-personalized itinerary planning, budget estimation, interactive maps,
-weather, safety tools, nearby essentials, local guides, AI assistance,
-and offline trip support in one platform.
+### Source map
 
-### Smart India Hackathon
+| Path | Purpose |
+|---|---|
+| [src/pages](src/pages) | Home, trip results, account pages, dashboard |
+| [src/components/planner](src/components/planner) | Travel preference form |
+| [src/components/trip](src/components/trip) | Itinerary, budget, safety, nearby services and guide views |
+| [src/lib/tripEngine.js](src/lib/tripEngine.js) | Itinerary generation, estimates, weather and calendar logic |
+| [src/lib/offlinePack.js](src/lib/offlinePack.js) | Offline bundles, SVG route snapshot and HTML export |
+| [src/api/appClient.js](src/api/appClient.js) | Frontend client for API requests |
+| [backend/server.js](backend/server.js) | API routes and static production build |
+| [backend/lib](backend/lib) | Authentication, entity permissions, persistence and mail |
+| [backend/functions](backend/functions) | Contextual assistant and destination images |
+| [backend/schemas](backend/schemas) | Ten entity schemas, including trips, stops, guides and users |
+| [tests](tests) | Focused authentication and ownership regression tests |
+| [TourInsight_Images](TourInsight_Images) | Original logo and thirteen screenshots |
 
-- Problem Statement ID: SIH26204
-- Theme: Travel & Tourism
-- Category: Software
-- Team ID: 130384
+### API overview
 
-### Future Scope
+| Route | Purpose |
+|---|---|
+| `GET /api/health` | Service health |
+| `POST /api/auth/register` · `/verify-otp` · `/login` | Account creation, verification and sign-in |
+| `GET /api/auth/me` | Authenticated account |
+| `POST /api/auth/logout` | End session |
+| `/api/entities/:entity` | Entity read/write operations governed by ownership and role |
+| `POST /api/functions/chatAssistant` | Trip-context assistance |
+| `POST /api/functions/destinationImageLookup` | Destination image lookup |
 
-- Flight, train and bus booking
-- Hotel and attraction ticket booking
-- Secure payment integration
-- Blockchain-based ticket verification
-- Tamper-resistant booking records
-- Live SOS sharing
-- Multilingual voice assistant
-- Advanced offline maps
+## Run locally
 
-## Local setup
+The runnable app is inside this **TourInsight** directory. Install Node.js 20+ and npm.
 
-1. Install Node.js 20 or newer.
-2. Copy `.env.example` to `.env`.
-3. Set a unique `JWT_SECRET` of at least 32 characters; never commit the resulting `.env`.
-4. Run:
+From the repository root:
 
 ```bash
+cd TourInsight
+cp .env.example .env
 npm ci
 npm run dev
 ```
 
-The frontend runs on `http://localhost:5173` and the API runs on `http://localhost:8787`. Vite proxies `/api` requests to the backend automatically.
+Windows PowerShell users can use `Copy-Item .env.example .env` instead. Before starting, replace the placeholder in `.env` with a unique `JWT_SECRET` of at least 32 characters.
 
-## Authentication in local development
+- Frontend: <http://localhost:5173>
+- Express API: <http://localhost:8787>
+- Check service: <http://localhost:8787/api/health>
 
-Email registration uses a 6-digit OTP. When SMTP variables are not configured, the OTP and password-reset link are printed in the backend terminal so the full flow can still be tested locally.
+The Vite development proxy sends `/api` requests to Express. No paid API key is required to start the prototype.
 
-To enable email delivery, fill in `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, and optionally `SMTP_FROM`.
+### Configuration
 
-Google sign-in is optional. Configure `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and a callback URL matching your Google OAuth application settings.
+Use [the example environment file](.env.example); never commit your real `.env`.
 
-## Gemini assistant
+| Configuration | Behavior |
+|---|---|
+| `JWT_SECRET` | Required unique session secret; production rejects default/placeholder |
+| SMTP settings | Optional; development OTP/reset messages appear in the backend terminal without SMTP |
+| Google OAuth | Optional; supply client ID, secret and matching callback URL |
+| Gemini key and model | Optional; without a key the assistant uses rule-based answers |
 
-Set:
-
-```env
-GEMINI_API_KEY=your_key_here
-GEMINI_MODEL=gemini-2.5-flash
-```
-
-If no Gemini key is configured, the application still works. The assistant falls back to deterministic rule-based answers and itinerary change proposals.
-
-## Build and run for production
+Production build:
 
 ```bash
 npm run build
 npm start
 ```
 
-When `dist/` exists, the Express server serves the built React application and the API from one process. For a production environment, use HTTPS, explicitly set NODE_ENV=production, configure a unique JWT_SECRET of at least 32 characters, and use a durable data store. Production-mode startup rejects the default/placeholder secret.
-
-## Data storage
-
-This repository intentionally uses a simple JSON data store under `backend/data/database.json` so the prototype is self-contained and easy to run. The file is created automatically and is gitignored.
-
-For a production deployment, replace this store with PostgreSQL, MySQL, SQLite, MongoDB, or another durable database and add production-grade rate limiting, audit logging, secret management, backups, and stronger session/CSRF protections.
-
-## External data/services
-
-TourInsight uses public services where appropriate:
-
-- OpenFreeMap / MapLibre for interactive maps.
-- OSRM for driving-route geometry.
-- OpenStreetMap Overpass for nearby essentials.
-- OpenStreetMap Nominatim for stop geocoding.
-- Open-Meteo for destination geocoding and forecast snapshots.
-- Wikipedia/Wikimedia for destination images.
-
-These services can have usage policies and rate limits. For production traffic, review each provider's terms and consider hosted or self-hosted alternatives.
-
-## Important product labels
-
-The app distinguishes planning data from live data. Budget values are estimates, cached nearby results are marked as saved snapshots, and the offline assistant only answers from saved trip data. Offline route maps in the downloadable pack are saved SVG snapshots; they are not live interactive map tiles.
+Express serves the Vite build when `dist/` exists. Before public deployment, set production mode, enable HTTPS, configure durable storage, review provider terms and implement production-grade abuse protections.
 
 ## Verification
 
-The application builds, strict lint passes, and six focused auth/entity regression tests pass. Use `npm test`; see [VERIFICATION.md](VERIFICATION.md) for scope and limitations.
+[![Build](https://img.shields.io/badge/Vite%20Build-Passed-16A085?style=for-the-badge)](VERIFICATION.md)
+[![Lint](https://img.shields.io/badge/Strict%20Lint-Passed-1594BD?style=for-the-badge)](VERIFICATION.md)
+[![Test](https://img.shields.io/badge/Regression%20Tests-6%20Passed-DB2777?style=for-the-badge)](tests)
+
+```bash
+npm run lint
+npm test
+npm run build
+```
+
+Verified locally on 1 January 2027:
+
+- Dependency installation and production build: passed, 1,687 modules transformed.
+- Strict lint: passed.
+- Six regression tests: passed; focused on ownership, metadata, query helpers, OTP format, safe return URLs and production secret protection.
+- HTTP smoke checks: Express served the built UI and health endpoint successfully.
+
+See [VERIFICATION.md](VERIFICATION.md) for what was and was not tested. The large bundle warning remains an optimization opportunity. Full external-provider and browser end-to-end flows are not independently verified.
+
+## Scope and future direction
+
+The local JSON store is deliberately a development prototype. No live booking, payment processing, emergency dispatch, blockchain-based ticket verification or certified safety service is implemented. Offline weather and route information are saved snapshots; live services require connectivity. A future version could add a durable database, secure production deployment, booking integrations, multilingual support, and more advanced offline routing.
+
+---
+
+**TourInsight · Smart India Hackathon travel and tourism prototype** · [Repository overview](../README.md) · [Basina Akash's portfolio](https://github.com/akashbasina02-cloud)
