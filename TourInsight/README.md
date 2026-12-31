@@ -463,11 +463,11 @@ and offline trip support in one platform.
 
 1. Install Node.js 20 or newer.
 2. Copy `.env.example` to `.env`.
-3. Set a strong `JWT_SECRET`.
+3. Set a unique `JWT_SECRET` of at least 32 characters; never commit the resulting `.env`.
 4. Run:
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -499,7 +499,7 @@ npm run build
 npm start
 ```
 
-When `dist/` exists, the Express server serves the built React application and the API from one process.
+When `dist/` exists, the Express server serves the built React application and the API from one process. For a production environment, use HTTPS, explicitly set NODE_ENV=production, configure a unique JWT_SECRET of at least 32 characters, and use a durable data store. Production-mode startup rejects the default/placeholder secret.
 
 ## Data storage
 
@@ -523,3 +523,7 @@ These services can have usage policies and rate limits. For production traffic, 
 ## Important product labels
 
 The app distinguishes planning data from live data. Budget values are estimates, cached nearby results are marked as saved snapshots, and the offline assistant only answers from saved trip data. Offline route maps in the downloadable pack are saved SVG snapshots; they are not live interactive map tiles.
+
+## Verification
+
+The application builds, strict lint passes, and six focused auth/entity regression tests pass. Use `npm test`; see [VERIFICATION.md](VERIFICATION.md) for scope and limitations.

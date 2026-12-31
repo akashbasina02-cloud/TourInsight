@@ -10,7 +10,8 @@
     "build": "vite build",
     "start": "node backend/server.js",
     "preview": "vite preview",
-    "lint": "eslint src backend --max-warnings=0"
+    "lint": "eslint src backend --max-warnings=0",
+    "test": "node --test"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.84.1",
