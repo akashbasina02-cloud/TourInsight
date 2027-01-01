@@ -15,6 +15,7 @@ import { buildIcsText } from '@/lib/tripEngine';
 import { buildBundle, buildStandaloneHtml, downloadStandalone, savePackLocal } from '@/lib/offlinePack';
 import { buildPackImages } from '@/lib/placeImages';
 import { findDestinationData } from '@/lib/countryData';
+import { exportDemoHtml } from '@/lib/pagesDemo';
 
 const TABS = [
   { key: 'itinerary', label: 'Itinerary' },
@@ -27,6 +28,7 @@ const TABS = [
 
 export default function TripResult() {
   const { id } = useParams();
+  const demo=import.meta.env.MODE==='pages';
   const [trip, setTrip] = useState(null);
   const [stops, setStops] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -65,13 +67,17 @@ export default function TripResult() {
     if (!stops.length || !unresolved.length) { setGeoStops(stops); return undefined; }
     setGeoStops(null);
     setGeoProgress({ done: 0, total: stops.length });
-    geocodeStops(stops, trip ? trip.destination : '', (done, total) => !cancelled && setGeoProgress({ done, total }))
+    const curated = demo ? new Set(Object.values(findDestinationData(trip?.destination)?.places || {}).flat().map(x=>x.a)) : null;
+    const candidates = demo ? stops.filter(s=>s.lat!=null||curated.has(s.activity)).slice(0,8) : stops;
+    geocodeStops(candidates, trip ? trip.destination : '', (done, total) => !cancelled && setGeoProgress({ done, total }))
       .then(async (resolved) => {
         if (cancelled) return;
-        setGeoStops(resolved);
+        const byId = new Map(resolved.map(s=>[s.id,s]));
+        const merged = stops.map(s=>byId.get(s.id)||s);
+        setGeoStops(merged);
         setGeoProgress(null);
         const updates = resolved
-          .filter((s, i) => s.lat != null && stops[i] && stops[i].lat == null)
+          .filter(s => s.lat != null && stops.find(old=>old.id===s.id)?.lat == null)
           .map((s) => ({ id: s.id, lat: s.lat, lon: s.lon }));
         if (updates.length) {
           try { await appClient.entities.TripStop.bulkUpdate(updates); } catch (e) { /* non-fatal */ }
@@ -103,6 +109,7 @@ export default function TripResult() {
 
   const saveOfflinePack = async () => {
     if (packState === 'working') return;
+    if(demo){downloadStandalone(exportDemoHtml({trip,stops}),trip.destination);setPackState('ready');return;}
     setPackState('working');
     try {
       let packStops = geoStops || stops;
@@ -210,9 +217,9 @@ export default function TripResult() {
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
-              <a href="tel:112" className="rounded-xl border border-[#C15B3E] px-4 py-2.5 font-mono text-[10px] uppercase tracking-wide text-[#C15B3E] hover:bg-[#C15B3E]/10">
+              {!demo && <a href="tel:112" className="rounded-xl border border-[#C15B3E] px-4 py-2.5 font-mono text-[10px] uppercase tracking-wide text-[#C15B3E] hover:bg-[#C15B3E]/10">
                 <Phone className="mr-1.5 inline h-3.5 w-3.5" /> SOS
-              </a>
+              </a>}
               <button
                 type="button"
                 onClick={saveOfflinePack}
@@ -229,7 +236,7 @@ export default function TripResult() {
           </div>
           {packState === 'ready' && (
             <div className="mt-3 rounded-xl border border-[#0D9488]/40 bg-[#0D9488]/10 p-3 font-mono text-[11px] leading-relaxed text-[#0f766e]">
-              ✓ Offline pack complete: itinerary, saved map snapshot, places, emergency contacts and the offline assistant are on this device (a standalone HTML file was downloaded). It also works in airplane mode.
+              {demo?'✓ Your standalone itinerary and budget HTML was downloaded. It works without internet; live maps and forecast are not embedded.':'✓ Offline pack complete: itinerary, saved map snapshot, places, emergency contacts and the offline assistant are on this device (a standalone HTML file was downloaded). It also works in airplane mode.'}
             </div>
           )}
         </div>
@@ -277,9 +284,10 @@ export default function TripResult() {
             )}
             {geoStops && !geoStops.some((s) => s.lat != null) && (
               <div className="mb-3 rounded-xl border border-border/60 bg-muted/60 p-4 font-mono text-xs text-muted-foreground">
-                None of these stops could be located on the map by name — the map shows the destination area instead. Live maps return when connected.
+                No named stops could be located. The geographic map may show the destination center; do not treat it as a verified route.
               </div>
             )}
+            {demo && <p className="mb-3 text-xs text-muted-foreground">Up to eight curated stops are looked up on OpenStreetMap; unmapped stops remain in the itinerary. Geocoded points and driving routes are approximate, not travel directions.</p>}
             <TripMap stops={mapStops} center={center} routeLabel={mapDay === 'all' ? 'Route · all mapped stops' : `Route · Day ${mapDay}`} className="h-[460px]" />
           </div>
         )}
@@ -289,7 +297,7 @@ export default function TripResult() {
         {tab === 'nearby' && <NearbyView trip={trip} />}
 
         {/* Trip feedback */}
-        <section className="mt-12 rounded-2xl bg-card p-6 text-card-foreground shadow-2xl">
+        {!demo && <section className="mt-12 rounded-2xl bg-card p-6 text-card-foreground shadow-2xl">
           <div className="mb-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#0D9488]">Feedback on this trip</div>
           <form onSubmit={submitFeedback} className="flex flex-col gap-3 sm:flex-row sm:items-start">
             <select value={feedback.rating} onChange={(e) => setFeedback((f) => ({ ...f, rating: Number(e.target.value) }))} className="rounded-lg border border-ink/25 bg-white px-3 py-2.5 text-sm" aria-label="Trip rating">
@@ -308,7 +316,7 @@ export default function TripResult() {
             <button type="submit" className="rounded-xl bg-[#C15B3E] px-5 py-2.5 font-mono text-[10px] uppercase tracking-wide text-white hover:bg-[#a94d33]">Send</button>
           </form>
           {feedbackState && <div className="mt-2 font-mono text-xs text-muted-foreground">{feedbackState}</div>}
-        </section>
+        </section>}
       </div>
 
       <ChatBot trip={trip} stops={stops} onTripChanged={refresh} />

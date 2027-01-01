@@ -1,6 +1,6 @@
 # TourInsight
 
-<p align="center"><a href="https://akashbasina02-cloud.github.io/TourInsight/"><img src="readme-overview.svg" width="100%" alt="TOURINSIGHT: 15 Tests passed; 02 Build editions; 20 Local trips max"/></a></p>
+<p align="center"><a href="https://akashbasina02-cloud.github.io/TourInsight/"><img src="readme-overview.svg" width="100%" alt="TOURINSIGHT: 18 Tests passed; 02 Build editions; 20 Local trips max"/></a></p>
 
 [![Try: Live demo](https://img.shields.io/badge/Try-Live%20demo-16A085?style=for-the-badge)](https://akashbasina02-cloud.github.io/TourInsight/) [![Inspect: Open application](https://img.shields.io/badge/Inspect-Open%20application-7C3AED?style=for-the-badge)](TourInsight/README.md) [![CI: Verified run](https://img.shields.io/badge/CI-Verified%20run-DB2777?style=for-the-badge)](https://github.com/akashbasina02-cloud/TourInsight/actions/runs/53115397548)
 
@@ -11,7 +11,7 @@
 
 [![Launch GitHub Pages demo](https://img.shields.io/badge/Launch-GitHub%20Pages-16A085?style=for-the-badge&logo=githubpages&logoColor=white)](https://akashbasina02-cloud.github.io/TourInsight/)
 
-> The GitHub Pages edition uses TourInsight's existing planning engine and visual components with browser-local trips, editable stops, a schematic route order, budget estimates and HTML/calendar downloads. No sign-in or server is required. Geographic maps, weather, booking, provider integrations, real safety assessments and external account flows are not part of this browser-only demo. The original full-stack application remains in the nested source folder. · Smart India Hackathon project (Travel & Tourism)
+> The GitHub Pages edition now uses the original TourInsight home, planner, destination explorer, trip result tabs and dashboard. It includes 177 bundled geographic country shapes, real locally hosted destination photographs, editable itinerary, budget, approximate route maps and browser-local trips. Public weather, geocoding, map tiles, route and nearby-data services are best-effort. It requires no sign-in or server. Real account services, payments, guide verification and emergency dispatch are not included. The full-stack application remains in the nested source folder. · Smart India Hackathon project (Travel & Tourism)
 
 [![React](https://img.shields.io/badge/Frontend-React-149ECA?style=for-the-badge&logo=react&logoColor=white)](TourInsight/src) [![Node](https://img.shields.io/badge/API-Node.js%20%2F%20Express-339933?style=for-the-badge&logo=node.js&logoColor=white)](TourInsight/backend) [![Maps](https://img.shields.io/badge/Maps-MapLibre-3B82F6?style=for-the-badge)](TourInsight/src/components) [![Docs](https://img.shields.io/badge/Open-Application%20README-7C3AED?style=for-the-badge)](TourInsight/README.md) [![Verification](https://img.shields.io/badge/Build%20%2B%20Tests-Verified-16A085?style=for-the-badge)](TourInsight/VERIFICATION.md)
 
@@ -54,7 +54,13 @@ npm test
 npm run lint
 ```
 
-The Express API serves the Vite build if `dist/` exists. Production requires durable storage, HTTPS, reviewed authentication, provider policies and stronger abuse protections. See [verification notes](TourInsight/VERIFICATION.md). Verified 1 January 2027: production build, strict lint and **15 tests** passed, including five HTTP API integration tests and four Pages demo tests. The suite proves 15 concurrent authenticated trip creations persist, private trip ownership is enforced, a rejected bulk operation rolls back, corrupt storage is preserved, and malformed JSON returns a client error. Local HTTP smoke checks passed for the built application and API health route. External providers and complete full-stack browser flows remain unverified. The public Pages demo was tested separately: a three-day Hyderabad itinerary was generated, budget displayed, a stop reordered, the offline HTML pack downloaded and the trip persisted after reload. [Successful deployment](https://github.com/akashbasina02-cloud/TourInsight/actions/runs/53115397548).
+The Express API serves the Vite build if `dist/` exists. Production requires durable storage, HTTPS, reviewed authentication, provider policies and stronger abuse protections. See [verification notes](TourInsight/VERIFICATION.md). Verified 1 January 2027: production build, strict lint and **18 tests** passed, including five HTTP API integration tests, four Pages planning tests and three guest-store tests. The suite proves 15 concurrent authenticated trip creations persist, private trip ownership is enforced, a rejected bulk operation rolls back, corrupt storage is preserved, and malformed JSON returns a client error. Local HTTP smoke checks passed for the built application and API health route. External providers and complete full-stack browser flows remain unverified. The earlier simplified public Pages edition was tested separately: a three-day Hyderabad itinerary was generated, budget displayed, a stop reordered, the offline HTML pack downloaded and the trip persisted after reload. [Previous successful deployment](https://github.com/akashbasina02-cloud/TourInsight/actions/runs/53115397548).
+
+## Visual assets and geography
+
+- Original travel hero photo from the project’s [preserved Unsplash source](https://images.unsplash.com/photo-1488646953014-85cb44e25828), used under the [Unsplash licence](https://unsplash.com/license).
+- Ten bundled real destination photographs from Wikimedia Commons, public domain or CC0, resized for web display. See [source and licence manifest](TourInsight/public/images/photos.json); location-specific source links are shown in the UI. When a verified picture is unavailable, a labelled illustrative fallback is used.
+- Bundled 177 generalized geographic country polygons from [Natural Earth, public domain](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_admin_0_countries.geojson). MapLibre uses the local geometry, with a clickable SVG and selector fallback. Boundaries are generalized and not suitable for navigation.
 
 ## GitHub Pages build
 

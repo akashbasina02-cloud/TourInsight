@@ -1,0 +1,62 @@
+{
+  "goa": {
+    "file": "goa.jpg",
+    "title": "Goan coastline",
+    "source": "https://commons.wikimedia.org/wiki/File:GoaBeach.jpg",
+    "license": "Public domain"
+  },
+  "hyderabad": {
+    "file": "hyderabad.jpg",
+    "title": "Charminar, Hyderabad",
+    "source": "https://commons.wikimedia.org/wiki/File:Hyderabad_-_Charminar.jpg",
+    "license": "CC0 1.0"
+  },
+  "delhi": {
+    "file": "delhi.jpg",
+    "title": "India Gate, Delhi",
+    "source": "https://commons.wikimedia.org/wiki/File:India_Gate_in_New_Delhi%2C_India.jpg",
+    "license": "CC0 1.0"
+  },
+  "jaipur": {
+    "file": "jaipur.jpg",
+    "title": "Amber Fort, Jaipur",
+    "source": "https://commons.wikimedia.org/wiki/File:Amber_Fort.jpg",
+    "license": "Public domain"
+  },
+  "kerala": {
+    "file": "kerala.jpg",
+    "title": "Kerala backwaters",
+    "source": "https://commons.wikimedia.org/wiki/File:A_Houseboat_in_Backwaters_of_Kerala.jpg",
+    "license": "CC0 1.0"
+  },
+  "kashmir": {
+    "file": "kashmir.jpg",
+    "title": "Dal Lake, Srinagar",
+    "source": "https://commons.wikimedia.org/wiki/File:DalLake.jpeg",
+    "license": "CC0 1.0"
+  },
+  "agra": {
+    "file": "agra.jpg",
+    "title": "Taj Mahal, Agra",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj-Mahal_CC0.jpg",
+    "license": "CC0 1.0"
+  },
+  "varanasi": {
+    "file": "varanasi.jpg",
+    "title": "Ganga Aarti, Varanasi",
+    "source": "https://commons.wikimedia.org/wiki/File:Varanasi-_GANGA_AARTI.jpg",
+    "license": "CC0 1.0"
+  },
+  "tokyo": {
+    "file": "tokyo.jpg",
+    "title": "Tokyo Tower",
+    "source": "https://commons.wikimedia.org/wiki/File:Tokyo_Tower_at_nighttime.jpg",
+    "license": "CC0 1.0"
+  },
+  "paris": {
+    "file": "paris.jpg",
+    "title": "Eiffel Tower, Paris",
+    "source": "https://commons.wikimedia.org/wiki/File:Paris_eiffel.JPG",
+    "license": "CC0 1.0"
+  }
+}

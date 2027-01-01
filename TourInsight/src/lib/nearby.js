@@ -31,7 +31,7 @@ export async function fetchNearbyEssentials(lat, lon, radiusM = 5000) {
   const key = nearbyCacheKey(lat, lon, radiusM);
   const query = `[out:json][timeout:25];\n(\n  nwr["amenity"~"^(hospital|police|pharmacy|atm|bank|fuel|restaurant|cafe)$"](around:${radiusM},${lat},${lon});\n  nwr["tourism"="hotel"](around:${radiusM},${lat},${lon});\n  nwr["railway"="station"](around:${radiusM},${lat},${lon});\n);\nout center 80;`;
   try {
-    const res = await fetch(OVERPASS_URL, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(query) });
+    const res = await fetch(OVERPASS_URL, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(query), signal:AbortSignal.timeout(15000) });
     if (!res.ok) throw new Error('Overpass unavailable');
     const data = await res.json();
     const items = (data.elements || []).map((el) => ({

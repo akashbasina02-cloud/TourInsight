@@ -5,7 +5,7 @@
 - `npm install --no-audit --no-fund`: completed successfully using the public npm registry.
 - `npm run lint`: passed after correcting JSX lint rules and actual unused/dependency warnings.
 - `npm run build`: passed; Vite transformed 1,687 modules. The large bundle warning remains an optimization opportunity.
-- `npm test`: **15 tests passed**: six unit tests covering server-owned record metadata, access decisions, query helpers, OTP format, safe return URLs and rejection of the default production secret, plus five integration tests exercising actual Express HTTP routes with isolated temporary fixture data, and four browser-demo model tests.
+- `npm test`: **18 tests passed**: six unit tests covering server-owned record metadata, access decisions, query helpers, OTP format, safe return URLs and rejection of the default production secret, plus five integration tests exercising actual Express HTTP routes with isolated temporary fixture data, four browser-demo model tests, and three local guest-store tests.
 - Built app smoke test: HTTP 200 for `/api/health` (expected JSON payload) and the root application page served by Express.
 
 ## HTTP integration evidence
@@ -31,6 +31,8 @@ These tests do not establish full browser interaction, provider availability, pr
 - Static HTTP smoke: the project subpath and all referenced assets (HTML, JavaScript, CSS, icon and manifest) returned HTTP 200. The demo chunk contains no entity API route.
 - The standard production build still passed (1,688 modules); the existing large-chunk warning remains.
 - Four additional tests: deterministic plan and transport estimation, stop ordering/add/remove, isolated browser storage behavior, and local assistant / HTML export escaping. These tests run without external service calls.
-- The static demo has no backend, real authentication, live maps/geographic routing, weather or emergency service. The original application still includes its optional external providers.
+- The earlier simplified demo had no geographic maps or weather. The restored Pages edition uses the original Home, TripResult and Dashboard interfaces with guest-local storage and optional public providers. It adds bundled 177 Natural Earth polygons and ten genuine attributed destination images. No real authentication, booking, verified guides, payment or emergency service is provided.
 
 GitHub Actions deployment and rendered public-page interactions are separate from local build verification; the local environment's Chromium executable is unavailable.
+
+Latest local tests: guest-store persistence with 120 stops and recalculated budget, atomic rollback under storage failure, and migration from prior local demo storage all passed. The previous deployment run is historical; recheck rendered world map, pictures and generate/edit/budget flow after the restored UI deploys.
