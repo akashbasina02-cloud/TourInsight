@@ -1,6 +1,6 @@
 /* TourInsight trip engine — deterministic itinerary generation, budget, transport,
    geocoding and weather helpers. Ported from the uploaded single-file app. */
-import { TEMPLATES, findDestinationData } from './countryData';
+import { TEMPLATES, findDestinationData } from './countryData.js';
 
 /* ---------- Seeded RNG so the same inputs always produce the same trip ---------- */
 function hashString(str) {
