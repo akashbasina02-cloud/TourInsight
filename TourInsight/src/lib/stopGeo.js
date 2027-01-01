@@ -8,7 +8,7 @@ export async function geocodeStop(activity, destination) {
   const cache = readCache();
   if (cache[key]) return cache[key].lat != null ? { lat: cache[key].lat, lon: cache[key].lon } : null;
   try {
-    const res = await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(q)}&format=json&limit=1`, { headers: { 'Accept-Language': 'en' } });
+    const res = await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(q)}&format=json&limit=1`, { headers: { 'Accept-Language': 'en' }, signal:AbortSignal.timeout(4500) });
     if (res.ok) {
       const data = await res.json();
       if (data && data[0]) {

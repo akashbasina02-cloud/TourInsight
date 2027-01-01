@@ -1,6 +1,7 @@
 /* Wikipedia/Wikimedia destination images with server and device caching. */
 import { appClient } from '@/api/appClient';
-export const FALLBACK_IMAGE = '/tourinsight-fallback.svg';
+import { demoPhoto } from './demoPhotos';
+export const FALLBACK_IMAGE = import.meta.env.BASE_URL + 'tourinsight-fallback.svg';
 const DEVICE_KEY = 'tourinsight.placeImages.v1';
 const MAX_BATCH = 12;
 const MAX_DEVICE_ENTRIES = 300;
@@ -54,12 +55,12 @@ async function flushQueue() {
 }
 export async function getPlaceImages(places) {
   const entries = (places || []).filter((p) => p && String(p.place || '').trim());
-  const results = await Promise.all(entries.map((p) => scheduleLookup(p)));
+  const results = await Promise.all(entries.map((p) => getPlaceImage(p)));
   const out = {};
   entries.forEach((p, i) => { if (results[i]) out[placeImageKey(p.place, p.city, p.state, p.country)] = results[i]; });
   return out;
 }
-export async function getPlaceImage(place) { return scheduleLookup(place); }
+export async function getPlaceImage(place) { return import.meta.env.MODE === 'pages' ? demoPhoto(place) : scheduleLookup(place); }
 async function toDataUrl(url) {
   try {
     const res = await fetch(url, { mode: 'cors' });

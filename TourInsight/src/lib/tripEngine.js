@@ -189,7 +189,7 @@ export async function geocodeDestination(name) {
   const cached = geoCache()[key];
   if (cached && cached.lat != null) return { lat: cached.lat, lon: cached.lon };
   try {
-    const res = await fetch('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(name) + '&count=1');
+    const res = await fetch('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(name) + '&count=1', {signal:AbortSignal.timeout(5000)});
     const data = await res.json();
     if (data.results && data.results[0]) {
       const coords = { lat: data.results[0].latitude, lon: data.results[0].longitude };
@@ -206,7 +206,7 @@ export async function fetchWeather(lat, lon, startDate, days) {
   end.setDate(end.getDate() + Math.min(days, 16) - 1);
   const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon +
     '&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&start_date=' + fmt(startDate) + '&end_date=' + fmt(end);
-  const res = await fetch(url);
+  const res = await fetch(url,{signal:AbortSignal.timeout(5000)});
   if (!res.ok) throw new Error('forecast unavailable');
   const data = await res.json();
   return data.daily ? { ...data.daily, weathercode: data.daily.weathercode || data.daily.weather_code || [] } : null;
