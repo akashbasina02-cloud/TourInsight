@@ -200,12 +200,18 @@ export async function geocodeDestination(name) {
   return null;
 }
 
+// Date inputs represent calendar days in the visitor's local timezone, not UTC
+// instants. Avoid toISOString() when serializing dates for plans or forecasts.
+export function formatDateOnly(date = new Date()) {
+  const pad = n => String(n).padStart(2, '0');
+  return String(date.getFullYear()).padStart(4,'0')+'-'+pad(date.getMonth()+1)+'-'+pad(date.getDate());
+}
+
 export async function fetchWeather(lat, lon, startDate, days) {
-  const fmt = (d) => d.toISOString().split('T')[0];
   const end = new Date(startDate);
   end.setDate(end.getDate() + Math.min(days, 16) - 1);
   const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon +
-    '&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&start_date=' + fmt(startDate) + '&end_date=' + fmt(end);
+    '&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&start_date=' + formatDateOnly(startDate) + '&end_date=' + formatDateOnly(end);
   const res = await fetch(url,{signal:AbortSignal.timeout(5000)});
   if (!res.ok) throw new Error('forecast unavailable');
   const data = await res.json();
@@ -234,6 +240,15 @@ export const TI_EMERGENCY = [
   { label: 'Police', number: '100' },
   { label: 'Fire', number: '101' },
 ];
+
+// Move activities between two existing chronological slot positions. Sequence
+// and scheduled time travel together, so displayed stop order and time agree.
+export function reorderStopPatches(dayStops, id, direction) {
+  const i=dayStops.findIndex(s=>s.id===id), j=i+direction;
+  if(i<0||j<0||j>=dayStops.length||Math.abs(direction)!==1)return [];
+  const a=dayStops[i], b=dayStops[j];
+  return [{id:a.id,sequence:b.sequence,time:b.time},{id:b.id,sequence:a.sequence,time:a.time}];
+}
 
 /* ---------- Calendar (.ics) export ---------- */
 function toICSDate(d) {
