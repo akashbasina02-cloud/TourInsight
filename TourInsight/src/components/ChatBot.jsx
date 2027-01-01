@@ -6,6 +6,7 @@ import { loadPackLocal, offlineAssistantAnswer } from '@/lib/offlinePack';
 /* Floating TourInsight AI chat. Online: server-side AI with trip context and
    inline Confirm/Cancel proposals. Offline (or unreachable): saved-trip assistant. */
 export default function ChatBot({ trip, stops, onTripChanged }) {
+  const demo=import.meta.env.MODE==='pages';
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState([
     { who: 'bot', text: "Hi! I'm TourInsight AI. Ask me about your trip — or tell me to add or remove a stop and I'll propose the change for you to confirm." },
@@ -59,7 +60,7 @@ export default function ChatBot({ trip, stops, onTripChanged }) {
 
     let reply = null;
     let newProposal = null;
-    if (online) {
+    if (online || demo) {
       try {
         const res = await appClient.functions.invoke('chatAssistant', {
           message: q,
@@ -72,7 +73,7 @@ export default function ChatBot({ trip, stops, onTripChanged }) {
     }
     if (!reply) {
       const bundle = loadPackLocal() || (trip ? { trip, stops, places: null, budget: null, emergency: null } : null);
-      reply = online
+      reply = online && !demo
         ? 'The online assistant could not be reached, so I answered from your saved trip.\n\n' + offlineAssistantAnswer(q, bundle)
         : offlineAssistantAnswer(q, bundle);
     }
@@ -138,7 +139,7 @@ export default function ChatBot({ trip, stops, onTripChanged }) {
             <div>
               <div className="font-heading text-lg font-semibold">TourInsight AI</div>
               <div className="font-mono text-[9px] uppercase tracking-widest opacity-80">
-                {online ? 'Online intelligence · Gemini' : 'Offline trip assistant'}
+                {demo ? 'Local rule-based assistant' : online ? 'Online intelligence · Gemini' : 'Offline trip assistant'}
               </div>
             </div>
             <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="rounded-lg bg-white/10 p-2 hover:bg-white/20">
@@ -147,7 +148,7 @@ export default function ChatBot({ trip, stops, onTripChanged }) {
           </div>
 
           <div className="flex items-center justify-between border-b border-ink/10 px-4 py-2 font-mono text-[10px] text-muted-foreground">
-            <span>{online ? '🟢 Online AI' : '🟠 Offline mode — saved trip answers'}</span>
+            <span>{demo ? '🟢 Browser-local guest assistant' : online ? '🟢 Online AI' : '🟠 Offline mode — saved trip answers'}</span>
             <span>{trip ? trip.destination : 'No trip loaded'}</span>
           </div>
 
@@ -192,7 +193,7 @@ export default function ChatBot({ trip, stops, onTripChanged }) {
 
           {trip && (
             <div className="flex gap-2 overflow-x-auto px-4 pb-2">
-              {['Show my Day 1 plan', 'What places are saved?', 'What is my budget?', 'Emergency numbers'].map((q) => (
+              {['Show my Day 1 plan', 'What places are saved?', 'What is my budget?', 'Travel checklist'].map((q) => (
                 <button key={q} type="button" onClick={() => quickAsk(q)} className="whitespace-nowrap rounded-full border border-ink/15 bg-white px-2.5 py-1.5 font-mono text-[10px] text-muted-foreground hover:text-foreground">
                   {q}
                 </button>
