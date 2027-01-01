@@ -1,12 +1,13 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Sparkles } from 'lucide-react';
 import { findDestinationData } from '@/lib/countryData';
+import { formatDateOnly } from '@/lib/tripEngine';
 
 const INTERESTS = [
   ['history','History & Temples'],['food','Food'],['nature','Nature'],['art','Art & Culture'],
   ['nightlife','Nightlife'],['shopping','Shopping'],['beaches','Beaches'],['offbeat','Offbeat']
 ];
-const today = () => new Date().toISOString().slice(0,10);
+const today = () => formatDateOnly();
 const defaults = { origin:'', destination:'', start_date:today(), days:3, travellers:1, pace:3, transport_mode:'flight', hotel_preference:'standard', custom_budget:'', interests:['history','food'], women_travelling:false, guide_requested:false };
 
 export default function PlannerForm({ initial = {}, resetSignal = 0, onGenerate, generating, status, demo = false }) {
