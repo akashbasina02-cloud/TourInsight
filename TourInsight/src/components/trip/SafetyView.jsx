@@ -17,6 +17,8 @@ function riskFor(trip) {
   return { items, overall };
 }
 export default function SafetyView({ trip }) {
+  if (import.meta.env.MODE === 'pages') return <section className="rounded-2xl bg-card p-6 text-card-foreground shadow-xl"><div className="font-mono text-xs uppercase tracking-wide text-[#1E6B69]"><ShieldCheck className="mr-2 inline h-4 w-4"/>Travel checklist</div><h2 className="mt-3 font-heading text-2xl font-semibold">Prepare for {trip.destination}</h2><p className="mt-3 text-sm text-muted-foreground">No live risk assessment or emergency service is available in the public demo. Review government advisories, local emergency numbers, transportation, opening hours and weather before travelling.</p><ul className="mt-5 list-disc space-y-2 pl-5 text-sm"><li>Save an offline trip copy and verified local contact details.</li><li>Check weather and opening hours with official sources.</li><li>Use trusted transport and share plans with someone you know.</li></ul></section>;
+
   const { items, overall } = riskFor(trip);
   const levelClass = overall === 'High' ? 'text-[#C15B3E]' : overall === 'Moderate' ? 'text-[#9a6a17]' : 'text-[#0f766e]';
   return <section className="space-y-5">
