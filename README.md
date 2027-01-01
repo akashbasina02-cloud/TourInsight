@@ -1,6 +1,6 @@
 # TourInsight
 
-<p align="center"><a href="https://akashbasina02-cloud.github.io/TourInsight/"><img src="readme-overview.svg" width="100%" alt="TOURINSIGHT: 20 Tests passed; 02 Build editions; 20 Local trips max"/></a></p>
+<p align="center"><a href="https://akashbasina02-cloud.github.io/TourInsight/"><img src="readme-overview.svg" width="100%" alt="TOURINSIGHT: 25 Tests passed; 02 Build editions; 20 Local trips max"/></a></p>
 
 [![Try: Live demo](https://img.shields.io/badge/Try-Live%20demo-16A085?style=for-the-badge)](https://akashbasina02-cloud.github.io/TourInsight/) [![Inspect: Open application](https://img.shields.io/badge/Inspect-Open%20application-7C3AED?style=for-the-badge)](TourInsight/README.md) [![CI: Verified run](https://img.shields.io/badge/CI-Verified%20run-DB2777?style=for-the-badge)](https://github.com/akashbasina02-cloud/TourInsight/actions/workflows/pages-demo.yml)
 
@@ -25,12 +25,19 @@ A full-stack prototype bringing destination discovery, itinerary and budget plan
 
 | Module | Implementation |
 |---|---|
-| Plan | Personalized deterministic day-wise itinerary, estimated INR budget and editable stops |
-| Explore | MapLibre, OpenFreeMap, OSRM route geometry and country explorer |
+| Plan | Personalized deterministic day-wise itinerary, estimated INR budget, three-tier budget scenario comparison and editable stops |
+| Explore | MapLibre, OpenFreeMap, OSRM route geometry, country explorer and advisory day-wise route comparison |
 | Travel support | Open-Meteo forecast snapshots, OpenStreetMap nearby services and geocoding |
 | Assistant | Optional Gemini integration with rule-based fallback; explicit confirmation before itinerary changes |
 | Offline | Downloadable standalone HTML pack with saved itinerary, budget, map snapshot and emergency information |
 | Accounts | Email/password, OTP verification, password reset, optional Google sign-in, JSON persistence with serialized atomic mutations |
+
+## Planning intelligence upgrade · January 2027
+
+- **Budget scenario lab:** open a generated trip and select **Budget**. Compare Budget, Standard and Premium rates while preserving the same itinerary, travellers, dates, intercity transport and guide preference. If a target was entered, the highest estimated comfort tier within that target is suggested. Unestimated intercity transport is explicitly flagged; no fares, bookings or affordability guarantees.
+- **Route comparison:** open **Map** and select a particular day with at least three valid geocoded stops. Compare the existing order against a shorter straight-line open route with the first stop fixed. The bounded exact search covers up to nine stops; larger days use a deterministic nearest-neighbour heuristic and retain the original order if it is shorter. The recommendation never edits the itinerary and is not road navigation, an opening-hours check or a guarantee of travel time.
+
+Both features use the same code in guest and full-stack builds. See [algorithm tests](TourInsight/tests/plan-options.test.js) and [verification notes](TourInsight/VERIFICATION.md).
 
 ## Run locally
 
@@ -54,7 +61,7 @@ npm test
 npm run lint
 ```
 
-The Express API serves the Vite build if `dist/` exists. Production requires durable storage, HTTPS, reviewed authentication, provider policies and stronger abuse protections. See [verification notes](TourInsight/VERIFICATION.md). Verified 1 January 2027: production build, strict lint and **20 tests** passed, including five HTTP API integration tests, four Pages planning tests, three guest-store tests and two date/reordering regressions. The suite proves 15 concurrent authenticated trip creations persist, private trip ownership is enforced, a rejected bulk operation rolls back, corrupt storage is preserved, and malformed JSON returns a client error. Local HTTP smoke checks passed for the built application and API health route. External providers and complete full-stack browser flows remain unverified. The restored live Pages edition was tested: country polygons selected on the world map, a real Hyderabad photo loaded, the selected place populated the planner, a three-day itinerary was generated, budget displayed, stop reordering persisted after reload, and the offline HTML pack downloaded. [Pages deployment history](https://github.com/akashbasina02-cloud/TourInsight/actions/workflows/pages-demo.yml).
+The Express API serves the Vite build if `dist/` exists. Production requires durable storage, HTTPS, reviewed authentication, provider policies and stronger abuse protections. See [verification notes](TourInsight/VERIFICATION.md). Verified 2 January 2027: production build, Pages build, strict lint and **25 tests** passed, including five HTTP API integration tests, four Pages planning tests, three guest-store tests two date/reordering regressions and five budget/route comparison tests. The suite proves 15 concurrent authenticated trip creations persist, private trip ownership is enforced, a rejected bulk operation rolls back, corrupt storage is preserved, and malformed JSON returns a client error. Local HTTP smoke checks passed for the built application and API health route. External providers and complete full-stack browser flows remain unverified. The restored live Pages edition was tested: country polygons selected on the world map, a real Hyderabad photo loaded, the selected place populated the planner, a three-day itinerary was generated, budget displayed, stop reordering persisted after reload, and the offline HTML pack downloaded. [Pages deployment history](https://github.com/akashbasina02-cloud/TourInsight/actions/workflows/pages-demo.yml).
 
 ## Visual assets and geography
 
