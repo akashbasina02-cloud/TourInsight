@@ -4,6 +4,12 @@
 
 # TourInsight
 
+<p align="center"><a href="https://akashbasina02-cloud.github.io/TourInsight/"><img src="../readme-overview.svg" width="100%" alt="TOURINSIGHT: 15 Tests passed; 02 Build editions; 20 Local trips max"/></a></p>
+
+
+[![Launch: GitHub Pages](https://img.shields.io/badge/Launch-GitHub%20Pages-16A085?style=for-the-badge)](https://akashbasina02-cloud.github.io/TourInsight/) [![Source: Full stack](https://img.shields.io/badge/Source-Full%20stack-7C3AED?style=for-the-badge)](src) [![CI: 15 tests](https://img.shields.io/badge/CI-15%20tests-DB2777?style=for-the-badge)](https://github.com/akashbasina02-cloud/TourInsight/actions/runs/53115397548)
+
+
 ### Smart, Safe & Personalized Travel Companion
 
 **Plan smart · Travel informed · Explore more**
@@ -39,6 +45,16 @@ TourInsight is a full-stack travel-planning prototype developed as part of a Sma
 Estimates and safety indicators are planning aids, not live bookings or certified safety assessments.
 
 ## GitHub Pages edition
+
+| Capability | Browser demo | Full-stack local app |
+|---|---|---|
+| Itinerary, editing & budget | Browser-local | Yes |
+| Saved trips | 20 local records | Authenticated development store |
+| Route view | Schematic stop order | MapLibre / routing provider |
+| Assistant | Rule-based, no network | Rule-based or optional Gemini |
+| Weather & authentication | Not included | Optional provider/account flows |
+
+**Live verification (1 Jan 2027):** generated a 3-day Hyderabad itinerary, inspected the budget, reordered a stop, downloaded the offline HTML pack, and found the saved trip after reloading. [Deployment run](https://github.com/akashbasina02-cloud/TourInsight/actions/runs/53115397548).
 
 The [browser-only portfolio demo](https://akashbasina02-cloud.github.io/TourInsight/) reuses the trip engine, bundled destination data, PlannerForm, BudgetView and TourInsight styling. It saves up to 20 trips in this browser, supports stop editing/reordering, exports an offline HTML plan and approximate calendar, and provides a rule-based trip assistant. Route order is schematic and not a navigation map. No backend, account, geocoding, weather provider, payment, live safety or SOS service is used.
 
@@ -204,7 +220,7 @@ Verified locally on 1 January 2027:
 - Fifteen tests: passed (six focused unit tests, five HTTP API integration tests and four Pages demo tests). Coverage includes record ownership, OTP format, return URLs, secret protection, concurrent writes, batch rollback, malformed request JSON and corrupt-store preservation.
 - HTTP smoke checks: Express served the built UI and health endpoint successfully.
 
-See [VERIFICATION.md](VERIFICATION.md) for what was and was not tested. The large bundle warning remains an optimization opportunity. Full external-provider and browser end-to-end flows are not independently verified.
+See [VERIFICATION.md](VERIFICATION.md) for what was and was not tested. The large bundle warning remains an optimization opportunity. Full external-provider and full-stack browser end-to-end flows are not independently verified; the separate browser-only Pages demo passed the live interaction checks above.
 
 ## Scope and future direction
 
