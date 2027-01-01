@@ -11,7 +11,7 @@ import PlannerForm from '@/components/planner/PlannerForm';
 import { findDestinationData, normalizeCountryName } from '@/lib/countryData';
 import {
   generateItinerary, geocodeDestination, fetchWeather, haversineKm,
-  estimateTransport, computeBudgetBreakdown } from
+  estimateTransport, computeBudgetBreakdown, formatDateOnly } from
 '@/lib/tripEngine';
 import { loadPackLocal, buildStandaloneHtml, downloadStandalone } from '@/lib/offlinePack';
 
@@ -91,7 +91,7 @@ export default function Home() {
         name: itinerary.trip_title,
         destination: inputs.destination,
         origin: inputs.origin || '',
-        start_date: startDate.toISOString().split('T')[0],
+        start_date: formatDateOnly(startDate),
         days: Number(inputs.days),
         travellers: Math.max(1, Number(inputs.travellers) || 1),
         pace: Number(inputs.pace),
@@ -173,7 +173,7 @@ export default function Home() {
             Plan smart. Travel safe.<br /><em className="font-normal italic text-[#E4CE94]">Explore more.</em>
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-slate-200">
-            Explore destinations on an interactive world map, build day-by-day itineraries with budget and
+            Explore destinations on an interactive world map, build day-by-day itineraries with budget and{' '}
             {demo?'travel planning tools, with a rule-based assistant and a browser-local trip dashboard.':'safety tools, and ask TourInsight AI for help — with a private trip dashboard that follows you.'}
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
