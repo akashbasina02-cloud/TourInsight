@@ -4,8 +4,8 @@
 
 - `npm install --no-audit --no-fund`: completed successfully using the public npm registry.
 - `npm run lint`: passed after correcting JSX lint rules and actual unused/dependency warnings.
-- `npm run build`: passed; Vite transformed 1,687 modules. The large bundle warning remains an optimization opportunity.
-- `npm test`: **18 tests passed**: six unit tests covering server-owned record metadata, access decisions, query helpers, OTP format, safe return URLs and rejection of the default production secret, plus five integration tests exercising actual Express HTTP routes with isolated temporary fixture data, four browser-demo model tests, and three local guest-store tests.
+- `npm run build`: passed; Vite transformed 1,692 modules. The large bundle warning remains an optimization opportunity.
+- `npm test`: **20 tests passed**: six unit tests covering server-owned record metadata, access decisions, query helpers, OTP format, safe return URLs and rejection of the default production secret, plus five integration tests exercising actual Express HTTP routes with isolated temporary fixture data, four browser-demo model tests, three local guest-store tests and two date/reordering regressions.
 - Built app smoke test: HTTP 200 for `/api/health` (expected JSON payload) and the root application page served by Express.
 
 ## HTTP integration evidence
@@ -29,10 +29,15 @@ These tests do not establish full browser interaction, provider availability, pr
 
 - `npm run build -- --mode pages`: passed, 1,598 modules transformed; output references `/TourInsight/`-prefixed assets, icon and manifest.
 - Static HTTP smoke: the project subpath and all referenced assets (HTML, JavaScript, CSS, icon and manifest) returned HTTP 200. The demo chunk contains no entity API route.
-- The standard production build still passed (1,688 modules); the existing large-chunk warning remains.
+- The standard production build still passed (1,692 modules); the existing large-chunk warning remains.
 - Four additional tests: deterministic plan and transport estimation, stop ordering/add/remove, isolated browser storage behavior, and local assistant / HTML export escaping. These tests run without external service calls.
 - The earlier simplified demo had no geographic maps or weather. The restored Pages edition uses the original Home, TripResult and Dashboard interfaces with guest-local storage and optional public providers. It adds bundled 177 Natural Earth polygons and ten genuine attributed destination images. No real authentication, booking, verified guides, payment or emergency service is provided.
 
 GitHub Actions deployment and rendered public-page interactions are separate from local build verification; the local environment's Chromium executable is unavailable.
 
 Latest local tests: guest-store persistence with 120 stops and recalculated budget, atomic rollback under storage failure, and migration from prior local demo storage all passed. The previous deployment run is historical; recheck rendered world map, pictures and generate/edit/budget flow after the restored UI deploys.
+
+
+## Restored live edition and calendar fixes
+
+The live GitHub Pages browser loaded the original hero, geographic world map, credited Hyderabad photograph, and filled the planner from the destination card. It generated an itinerary, displayed budget, reordered a stop, exported offline HTML and retained the modified trip on reload. A subsequent regression fix preserves date-only calendar values in positive UTC offsets and maintains chronological slot times on reordering. Both regressions were covered by automated tests. [Deployment history](https://github.com/akashbasina02-cloud/TourInsight/actions/workflows/pages-demo.yml).
