@@ -12,6 +12,7 @@ import GuideView from '@/components/trip/GuideView';
 import NearbyView from '@/components/trip/NearbyView';
 import { geocodeStops } from '@/lib/stopGeo';
 import { buildIcsText } from '@/lib/tripEngine';
+import { routeSuggestion } from '@/lib/planOptions';
 import { buildBundle, buildStandaloneHtml, downloadStandalone, savePackLocal } from '@/lib/offlinePack';
 import { buildPackImages } from '@/lib/placeImages';
 import { findDestinationData } from '@/lib/countryData';
@@ -100,6 +101,8 @@ export default function TripResult() {
       ? [...base].sort((a, b) => a.day_number - b.day_number || a.sequence - b.sequence)
       : base.filter((s) => Number(s.day_number) === Number(mapDay)).sort((a, b) => a.sequence - b.sequence);
   }, [geoStops, stops, mapDay]);
+
+  const routeComparison = useMemo(() => mapDay === 'all' ? null : routeSuggestion(mapStops), [mapDay, mapStops]);
 
   const center = useMemo(() => {
     if (trip && trip.destination_lat != null) return { lat: trip.destination_lat, lon: trip.destination_lon };
@@ -288,6 +291,11 @@ export default function TripResult() {
               </div>
             )}
             {demo && <p className="mb-3 text-xs text-muted-foreground">Up to eight curated stops are looked up on OpenStreetMap; unmapped stops remain in the itinerary. Geocoded points and driving routes are approximate, not travel directions.</p>}
+            {routeComparison&&<section className="mb-4 rounded-2xl border border-border bg-card p-5 text-card-foreground">
+              <div className="font-mono text-[10px] uppercase tracking-wide text-[#1E6B69]">Route comparison · Day {mapDay}</div>
+              {geoProgress?<p className="mt-2 text-sm text-muted-foreground">Waiting for stop coordinates.</p>:routeComparison.available?<><h3 className="mt-2 font-heading text-xl font-semibold">Compare visiting order</h3><div className="mt-3 grid grid-cols-2 gap-3"><div className="rounded-lg border border-border p-3"><div className="text-xs text-muted-foreground">Current straight-line length</div><strong>{routeComparison.before.toFixed(2)} km</strong></div><div className="rounded-lg border border-[#1E6B69] p-3"><div className="text-xs text-muted-foreground">Suggested straight-line length</div><strong>{routeComparison.after.toFixed(2)} km</strong></div></div><p className="mt-3 text-sm">Estimated geometric saving: {routeComparison.improvement.toFixed(2)} km · {routeComparison.method}</p><ol className="mt-3 list-decimal space-y-1 pl-6 text-sm">{routeComparison.order.map(s=><li key={s.id}>{s.activity}</li>)}</ol></>:<p className="mt-2 text-sm text-muted-foreground">{routeComparison.reason}</p>}
+              <p className="mt-3 text-xs text-muted-foreground">Advisory only. The first stop stays fixed; this comparison ignores roads, traffic, opening hours and reservations. It never changes your saved itinerary. Adjust the actual order manually only if the visit times still work.</p>
+            </section>}
             <TripMap stops={mapStops} center={center} routeLabel={mapDay === 'all' ? 'Route · all mapped stops' : `Route · Day ${mapDay}`} className="h-[460px]" />
           </div>
         )}
