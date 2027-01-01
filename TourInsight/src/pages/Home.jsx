@@ -1,10 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Globe, Rocket, Download, MessageSquare } from 'lucide-react';
 import { appClient } from '@/api/appClient';
 import TopNav from '@/components/TopNav';
 import ChatBot from '@/components/ChatBot';
 import WorldMap from '@/components/WorldMap';
+import PagesWorldMap from '@/components/PagesWorldMap';
 import CountryPanel from '@/components/world/CountryPanel';
 import PlannerForm from '@/components/planner/PlannerForm';
 import { findDestinationData, normalizeCountryName } from '@/lib/countryData';
@@ -16,6 +17,8 @@ import { loadPackLocal, buildStandaloneHtml, downloadStandalone } from '@/lib/of
 
 export default function Home() {
   const navigate = useNavigate();
+  const demo=import.meta.env.MODE==='pages';
+  const selectCountry=useCallback(name=>setSelectedCountry(normalizeCountryName(name)),[]);
   const [showExplorer, setShowExplorer] = useState(false);
   const [selectedCountry, setSelectedCountry] = useState('India');
   const [plannerInitial, setPlannerInitial] = useState({});
@@ -49,9 +52,9 @@ export default function Home() {
 
   const generateTrip = async (inputs) => {
     if (generating) return;
-    setStatus('Checking your account…');
+    setStatus(demo?'Preparing your local plan…':'Checking your account…');
     const authedNow = await appClient.auth.isAuthenticated().catch(() => false);
-    if (!authedNow) {
+    if (!authedNow && !demo) {
       setStatus('Sign in first so your trips are saved privately to your account.');
       appClient.auth.redirectToLogin(window.location.pathname);
       return;
@@ -70,7 +73,7 @@ export default function Home() {
       setStatus('Locating the destination…');
       const known = findDestinationData(inputs.destination);
       const destCoords = known && known.coords || (await geocodeDestination(inputs.destination));
-      const startCoords = inputs.origin ? await geocodeDestination(inputs.origin) : null;
+      const startCoords = inputs.origin ? (findDestinationData(inputs.origin)?.coords || await geocodeDestination(inputs.origin)) : null;
 
       setStatus('Checking the weather forecast…');
       let weather = null;
@@ -107,7 +110,7 @@ export default function Home() {
       tripFields.budget_json = computeBudgetBreakdown(tripFields, totalStops);
       tripFields.budget_total = tripFields.budget_json.grandTotal;
 
-      setStatus('Saving your trip…');
+      setStatus(demo?'Saving your trip in this browser…':'Saving your trip…');
       const trip = await appClient.entities.Trip.create(tripFields);
       const stopRows = [];
       itinerary.days.forEach((d) => {
@@ -154,9 +157,9 @@ export default function Home() {
 
       {/* Hero */}
       <section
-        className="flex items-center justify-center px-6 py-24 text-center"
+        className="flex items-center justify-center px-6 py-24 text-center text-white"
         style={{
-          backgroundImage:
+          backgroundImage: demo ? `linear-gradient(180deg, rgba(18,32,58,0.55) 0%, rgba(18,32,58,0.8) 55%, #12203A 100%), url(${import.meta.env.BASE_URL}images/travel-hero.jpg)` :
           'linear-gradient(180deg, rgba(18,32,58,0.55) 0%, rgba(18,32,58,0.8) 55%, #12203A 100%), url(https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1600&q=70)',
           backgroundSize: 'cover',
           backgroundPosition: 'center'
@@ -169,9 +172,9 @@ export default function Home() {
           <h1 className="font-heading text-4xl font-semibold leading-tight sm:text-6xl">
             Plan smart. Travel safe.<br /><em className="font-normal italic text-[#E4CE94]">Explore more.</em>
           </h1>
-          <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-muted-foreground">
+          <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-slate-200">
             Explore destinations on an interactive world map, build day-by-day itineraries with budget and
-            safety tools, and ask TourInsight AI for help — with a private trip dashboard that follows you.
+            {demo?'travel planning tools, with a rule-based assistant and a browser-local trip dashboard.':'safety tools, and ask TourInsight AI for help — with a private trip dashboard that follows you.'}
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <button type="button" onClick={() => scrollTo('planner')} className="rounded-xl border border-[#C15B3E] bg-[#C15B3E] px-6 py-3.5 font-mono text-xs uppercase tracking-widest text-white transition hover:bg-[#a94d33]">
@@ -181,6 +184,7 @@ export default function Home() {
               <Globe className="mr-2 inline h-4 w-4" /> Explore the World
             </button>
           </div>
+          {demo && <p className="mx-auto mt-4 max-w-lg rounded-xl border border-white/20 bg-[#12203A]/70 p-3 text-[11px] text-slate-200">GitHub Pages guest edition · no account or server. Trips are stored in this browser. Public map, image and weather services may receive destination queries; use public locations only. Verify changing conditions yourself.</p>}
           {authed &&
           <div className="mt-6 font-mono text-xs text-muted-foreground">
               <Link to="/dashboard" className="underline decoration-primary underline-offset-4 hover:text-foreground">Open your trip dashboard →</Link>
@@ -225,7 +229,7 @@ export default function Home() {
           </div>
           {showExplorer ?
           <div className="grid gap-4 lg:grid-cols-[1.6fr_1fr]">
-              <WorldMap selectedCountry={selectedCountry} onCountrySelect={(name) => setSelectedCountry(normalizeCountryName(name))} className="h-[440px]" />
+              {demo ? <PagesWorldMap selectedCountry={selectedCountry} onCountrySelect={selectCountry}/> : <WorldMap selectedCountry={selectedCountry} onCountrySelect={selectCountry} className="h-[440px]" />}
               <CountryPanel country={selectedCountry} onUsePlace={useAsDestination} />
             </div> :
 
@@ -245,7 +249,7 @@ export default function Home() {
         </section>
 
         {/* Feedback */}
-        <section className="mt-10 rounded-2xl p-6 text-card-foreground shadow-2xl sm:p-8 bg-[hsl(var(--popover-foreground))]">
+        {demo ? <section className="mt-10 rounded-2xl bg-card p-6 text-card-foreground shadow-xl"><p className="font-mono text-xs uppercase tracking-wide text-[#1E6B69]">Project feedback</p><p className="mt-3 text-sm text-muted-foreground">This guest demo has no feedback server. Explore the source and open an issue on GitHub if you want to share feedback.</p><a href="https://github.com/akashbasina02-cloud/TourInsight/issues" className="mt-3 inline-block text-sm font-semibold text-[#1E6B69] underline">Open GitHub issues ↗</a></section> : <section className="mt-10 rounded-2xl p-6 text-card-foreground shadow-2xl sm:p-8 bg-[hsl(var(--popover-foreground))]">
           <div className="mb-2 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#1E6B69]">
             <MessageSquare className="h-4 w-4" /> Feedback
           </div>
@@ -275,10 +279,10 @@ export default function Home() {
             </button>
             {feedbackState && <div className="font-mono text-xs text-muted-foreground">{feedbackState}</div>}
           </form>
-        </section>
+        </section>}
 
         <div className="mt-12 flex flex-wrap justify-between gap-3 border-t border-white/10 pt-7 font-mono text-[11px] text-muted-foreground">
-          <span>Runs on your account — itineraries, budget, world explorer and safety tools are private to you.</span>
+          <span>{demo ? 'Guest edition — itinerary data stays in this browser; no account sync.' : 'Runs on your account — itineraries, budget, world explorer and safety tools are private to you.'}</span>
           <span>{new Date().toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</span>
         </div>
       </div>
