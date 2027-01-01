@@ -41,3 +41,11 @@ Latest local tests: guest-store persistence with 120 stops and recalculated budg
 ## Restored live edition and calendar fixes
 
 The live GitHub Pages browser loaded the original hero, geographic world map, credited Hyderabad photograph, and filled the planner from the destination card. It generated an itinerary, displayed budget, reordered a stop, exported offline HTML and retained the modified trip on reload. A subsequent regression fix preserves date-only calendar values in positive UTC offsets and maintains chronological slot times on reordering. Both regressions were covered by automated tests. [Deployment history](https://github.com/akashbasina02-cloud/TourInsight/actions/workflows/pages-demo.yml).
+
+## Planning intelligence upgrade · 2 January 2027
+
+- Fresh checkout: `npm ci` completed; strict lint passed.
+- `npm test`: 25 passed, including five added deterministic checks for scenario budgets, advisory route comparison and incomplete-coordinate refusal.
+- Production and Pages builds passed. Existing large bundle warning remains.
+- The route optimizer is not a navigation, time-window optimization or booking service. Budget comparisons use fixed bundled assumptions, not real fares or accommodation offers.
+- The new code does not introduce additional provider calls or alter stored itinerary data.

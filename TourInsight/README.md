@@ -4,7 +4,7 @@
 
 # TourInsight
 
-<p align="center"><a href="https://akashbasina02-cloud.github.io/TourInsight/"><img src="../readme-overview.svg" width="100%" alt="TOURINSIGHT: 20 Tests passed; 02 Build editions; 20 Local trips max"/></a></p>
+<p align="center"><a href="https://akashbasina02-cloud.github.io/TourInsight/"><img src="../readme-overview.svg" width="100%" alt="TOURINSIGHT: 25 Tests passed; 02 Build editions; 20 Local trips max"/></a></p>
 
 
 [![Launch: GitHub Pages](https://img.shields.io/badge/Launch-GitHub%20Pages-16A085?style=for-the-badge)](https://akashbasina02-cloud.github.io/TourInsight/) [![Source: Full stack](https://img.shields.io/badge/Source-Full%20stack-7C3AED?style=for-the-badge)](src) [![CI: Deployment history](https://img.shields.io/badge/CI-Deployment%20history-DB2777?style=for-the-badge)](https://github.com/akashbasina02-cloud/TourInsight/actions/workflows/pages-demo.yml)
@@ -35,8 +35,8 @@ TourInsight is a full-stack travel-planning prototype developed as part of a Sma
 |---|---|
 | Explore | Select countries and destinations on an interactive world map |
 | Plan | Build a deterministic day-wise itinerary from dates, travellers, interests and preferences |
-| Budget | Estimate transport, accommodation, meals, activities and guide expenses in INR |
-| Navigate | Plot numbered stops with MapLibre and OSRM route geometry; straight-line fallback |
+| Budget | Estimate costs in INR, compare three fixed-tier scenarios and suggest the highest estimated comfort tier within a target |
+| Navigate | Plot numbered stops with MapLibre and OSRM route geometry; advisory day-wise straight-line route comparison |
 | Prepare | Fetch weather snapshots, nearby essentials and helpful travel information |
 | Assist | Optional Gemini assistant with deterministic fallback and confirmation before trip modifications |
 | Travel offline | Export a standalone HTML trip pack with saved information and a rule-based assistant |
@@ -71,6 +71,14 @@ npm run preview -- --mode pages
 ```
 
 Open the generated project path `/TourInsight/`. The [Pages workflow](../.github/workflows/pages-demo.yml) deploys only the static build output; backend source, secrets, dependencies and tests are not published in the artifact. Production/full-stack build commands below remain unchanged.
+
+## Budget and route decision support
+
+Open the **Budget** tab in a generated trip: the scenario lab computes three comfort tiers from the same deterministic rates while holding days, travellers, stops, guide preference and transport constant. With a budget target, it identifies the highest estimated tier that fits, or reports that none fits. If intercity transport is unknown, a positive balance is explicitly provisional. The original plan remains unchanged.
+
+On **Map**, choose a single day, wait for coordinates, and inspect **Route comparison**. At least three complete, finite coordinate pairs are required; unknown stops are never silently excluded. Open-path optimization fixes the first stop and minimizes summed Haversine edge distance, with exhaustive branch-and-bound search for up to nine stops and a deterministic nearest-neighbour candidate beyond that. The existing order remains the baseline, so the suggestion never claims a longer geometric route is an improvement. Advice is read-only: roads, timetables, opening hours and reservation constraints are not modeled.
+
+Five tests cover fixed assumptions, budget selection and missing transport, exact route results, rejection of partial data, and deterministic large-day heuristics. See [planOptions.js](src/lib/planOptions.js) and [plan-options.test.js](tests/plan-options.test.js). The features are available in both build editions and use no new external service.
 
 ## Application preview
 
@@ -142,6 +150,7 @@ flowchart TD
 | [src/components/planner](src/components/planner) | Travel preference form |
 | [src/components/trip](src/components/trip) | Itinerary, budget, safety, nearby services and guide views |
 | [src/lib/tripEngine.js](src/lib/tripEngine.js) | Itinerary generation, estimates, weather and calendar logic |
+| [src/lib/planOptions.js](src/lib/planOptions.js) | Deterministic budget scenario comparison and geometric route optimization |
 | [src/lib/offlinePack.js](src/lib/offlinePack.js) | Offline bundles, SVG route snapshot and HTML export |
 | [src/api/appClient.js](src/api/appClient.js) | Frontend client for API requests |
 | [backend/server.js](backend/server.js) | API routes and static production build |
