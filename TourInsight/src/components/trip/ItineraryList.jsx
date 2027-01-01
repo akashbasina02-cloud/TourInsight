@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ChevronDown, ChevronUp, CloudSun, Loader2, Plus, Trash2 } from 'lucide-react';
 import { appClient } from '@/api/appClient';
-import { weatherIcon } from '@/lib/tripEngine';
+import { weatherIcon, reorderStopPatches } from '@/lib/tripEngine';
 import DestinationImage from '@/components/DestinationImage';
 import { splitLocation } from '@/lib/placeImages';
 
@@ -9,7 +9,7 @@ export default function ItineraryList({ trip, stops, onStopsChanged }) {
   const days = useMemo(()=>[...new Set([...(stops||[]).map(s=>Number(s.day_number)), ...Array.from({length:trip.days||1},(_,i)=>i+1)])].sort((a,b)=>a-b),[stops,trip.days]);
   const [day,setDay]=useState(days[0]||1); const [busy,setBusy]=useState(''); const [showAdd,setShowAdd]=useState(false); const [form,setForm]=useState({time:'10:00',activity:'',notes:''});
   const dayStops=(stops||[]).filter(s=>Number(s.day_number)===Number(day)).sort((a,b)=>a.sequence-b.sequence); const loc=splitLocation(trip.destination);
-  const move=async(s,dir)=>{ const idx=dayStops.findIndex(x=>x.id===s.id), j=idx+dir; if(j<0||j>=dayStops.length)return; setBusy(s.id); try{await appClient.entities.TripStop.bulkUpdate([{id:dayStops[idx].id,sequence:dayStops[j].sequence},{id:dayStops[j].id,sequence:dayStops[idx].sequence}]); await onStopsChanged?.();}finally{setBusy('');}};
+  const move=async(s,dir)=>{ const patches=reorderStopPatches(dayStops,s.id,dir); if(!patches.length)return; setBusy(s.id); try{await appClient.entities.TripStop.bulkUpdate(patches); await onStopsChanged?.();}finally{setBusy('');}};
   const remove=async(s)=>{setBusy(s.id);try{await appClient.entities.TripStop.delete(s.id);await onStopsChanged?.();}finally{setBusy('');}};
   const add=async(e)=>{e.preventDefault();if(!form.activity.trim())return;setBusy('add');try{await appClient.entities.TripStop.create({trip_id:trip.id,day_number:Number(day),sequence:dayStops.length+1,time:form.time||'10:00',activity:form.activity.trim(),place_name:form.activity.trim(),notes:form.notes.trim()});setForm({time:'10:00',activity:'',notes:''});setShowAdd(false);await onStopsChanged?.();}finally{setBusy('');}};
   const weather=trip.weather_json; const weatherIndex=Math.max(0,Number(day)-1);
