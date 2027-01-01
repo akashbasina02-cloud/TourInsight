@@ -11,9 +11,9 @@
 [![React](https://img.shields.io/badge/React-Frontend-149ECA?style=for-the-badge&logo=react&logoColor=white)](src)
 [![Node.js](https://img.shields.io/badge/Node.js-Express%20API-339933?style=for-the-badge&logo=node.js&logoColor=white)](backend)
 [![MapLibre](https://img.shields.io/badge/MapLibre-Interactive%20Maps-7C3AED?style=for-the-badge)](src/components/TripMap.jsx)
-[![Tests](https://img.shields.io/badge/Verification-11%20Tests%20Passed-16A085?style=for-the-badge)](VERIFICATION.md)
+[![Tests](https://img.shields.io/badge/Verification-15%20Tests%20Passed-16A085?style=for-the-badge)](VERIFICATION.md)
 
-[Overview](#overview) · [Screens](#application-preview) · [Architecture](#architecture) · [Run locally](#run-locally) · [Verification](#verification)
+[Launch browser demo](https://akashbasina02-cloud.github.io/TourInsight/) · [Overview](#overview) · [Screens](#application-preview) · [Architecture](#architecture) · [Run locally](#run-locally) · [Verification](#verification)
 
 </div>
 
@@ -37,6 +37,20 @@ TourInsight is a full-stack travel-planning prototype developed as part of a Sma
 | Manage | Save trips privately, handle account flows, review guides and export calendar events |
 
 Estimates and safety indicators are planning aids, not live bookings or certified safety assessments.
+
+## GitHub Pages edition
+
+The [browser-only portfolio demo](https://akashbasina02-cloud.github.io/TourInsight/) reuses the trip engine, bundled destination data, PlannerForm, BudgetView and TourInsight styling. It saves up to 20 trips in this browser, supports stop editing/reordering, exports an offline HTML plan and approximate calendar, and provides a rule-based trip assistant. Route order is schematic and not a navigation map. No backend, account, geocoding, weather provider, payment, live safety or SOS service is used.
+
+To build it locally from this application folder:
+
+```bash
+npm ci
+npm run build -- --mode pages
+npm run preview -- --mode pages
+```
+
+Open the generated project path `/TourInsight/`. The [Pages workflow](../.github/workflows/pages-demo.yml) deploys only the static build output; backend source, secrets, dependencies and tests are not published in the artifact. Production/full-stack build commands below remain unchanged.
 
 ## Application preview
 
@@ -175,7 +189,7 @@ Express serves the Vite build when `dist/` exists. Before public deployment, set
 
 [![Build](https://img.shields.io/badge/Vite%20Build-Passed-16A085?style=for-the-badge)](VERIFICATION.md)
 [![Lint](https://img.shields.io/badge/Strict%20Lint-Passed-1594BD?style=for-the-badge)](VERIFICATION.md)
-[![Test](https://img.shields.io/badge/Regression%20Tests-11%20Passed-DB2777?style=for-the-badge)](tests)
+[![Test](https://img.shields.io/badge/Regression%20Tests-15%20Passed-DB2777?style=for-the-badge)](tests)
 
 ```bash
 npm run lint
@@ -185,9 +199,9 @@ npm run build
 
 Verified locally on 1 January 2027:
 
-- Dependency installation and production build: passed, 1,687 modules transformed.
+- Dependency installation and production build: passed, 1,688 modules transformed (full-stack build).
 - Strict lint: passed.
-- Eleven tests: passed (six focused unit tests and five HTTP API integration tests). Coverage includes record ownership, OTP format, return URLs, secret protection, concurrent writes, batch rollback, malformed request JSON and corrupt-store preservation.
+- Fifteen tests: passed (six focused unit tests, five HTTP API integration tests and four Pages demo tests). Coverage includes record ownership, OTP format, return URLs, secret protection, concurrent writes, batch rollback, malformed request JSON and corrupt-store preservation.
 - HTTP smoke checks: Express served the built UI and health endpoint successfully.
 
 See [VERIFICATION.md](VERIFICATION.md) for what was and was not tested. The large bundle warning remains an optimization opportunity. Full external-provider and browser end-to-end flows are not independently verified.
