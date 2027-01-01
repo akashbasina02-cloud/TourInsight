@@ -4,10 +4,10 @@
 
 # TourInsight
 
-<p align="center"><a href="https://akashbasina02-cloud.github.io/TourInsight/"><img src="../readme-overview.svg" width="100%" alt="TOURINSIGHT: 15 Tests passed; 02 Build editions; 20 Local trips max"/></a></p>
+<p align="center"><a href="https://akashbasina02-cloud.github.io/TourInsight/"><img src="../readme-overview.svg" width="100%" alt="TOURINSIGHT: 18 Tests passed; 02 Build editions; 20 Local trips max"/></a></p>
 
 
-[![Launch: GitHub Pages](https://img.shields.io/badge/Launch-GitHub%20Pages-16A085?style=for-the-badge)](https://akashbasina02-cloud.github.io/TourInsight/) [![Source: Full stack](https://img.shields.io/badge/Source-Full%20stack-7C3AED?style=for-the-badge)](src) [![CI: 15 tests](https://img.shields.io/badge/CI-15%20tests-DB2777?style=for-the-badge)](https://github.com/akashbasina02-cloud/TourInsight/actions/runs/53115397548)
+[![Launch: GitHub Pages](https://img.shields.io/badge/Launch-GitHub%20Pages-16A085?style=for-the-badge)](https://akashbasina02-cloud.github.io/TourInsight/) [![Source: Full stack](https://img.shields.io/badge/Source-Full%20stack-7C3AED?style=for-the-badge)](src) [![CI: Previous deployment](https://img.shields.io/badge/CI-Previous%20deployment-DB2777?style=for-the-badge)](https://github.com/akashbasina02-cloud/TourInsight/actions/runs/53115397548)
 
 
 ### Smart, Safe & Personalized Travel Companion
@@ -17,7 +17,7 @@
 [![React](https://img.shields.io/badge/React-Frontend-149ECA?style=for-the-badge&logo=react&logoColor=white)](src)
 [![Node.js](https://img.shields.io/badge/Node.js-Express%20API-339933?style=for-the-badge&logo=node.js&logoColor=white)](backend)
 [![MapLibre](https://img.shields.io/badge/MapLibre-Interactive%20Maps-7C3AED?style=for-the-badge)](src/components/TripMap.jsx)
-[![Tests](https://img.shields.io/badge/Verification-15%20Tests%20Passed-16A085?style=for-the-badge)](VERIFICATION.md)
+[![Tests](https://img.shields.io/badge/Verification-18%20Tests%20Passed-16A085?style=for-the-badge)](VERIFICATION.md)
 
 [Launch browser demo](https://akashbasina02-cloud.github.io/TourInsight/) · [Overview](#overview) · [Screens](#application-preview) · [Architecture](#architecture) · [Run locally](#run-locally) · [Verification](#verification)
 
@@ -50,13 +50,17 @@ Estimates and safety indicators are planning aids, not live bookings or certifie
 |---|---|---|
 | Itinerary, editing & budget | Browser-local | Yes |
 | Saved trips | 20 local records | Authenticated development store |
-| Route view | Schematic stop order | MapLibre / routing provider |
+| World explorer | Local MapLibre geographic boundaries + SVG fallback and real photographs | MapLibre / external map providers |
+| Route view | Approximate map route when data is available; stop-order fallback | MapLibre / routing provider |
 | Assistant | Rule-based, no network | Rule-based or optional Gemini |
-| Weather & authentication | Not included | Optional provider/account flows |
+| Weather | Optional public forecast snapshot | Optional forecast |
+| Account | Guest storage only, no login | Optional account flows |
 
-**Live verification (1 Jan 2027):** generated a 3-day Hyderabad itinerary, inspected the budget, reordered a stop, downloaded the offline HTML pack, and found the saved trip after reloading. [Deployment run](https://github.com/akashbasina02-cloud/TourInsight/actions/runs/53115397548).
+**Previous simplified edition live verification (1 Jan 2027):** generated a 3-day Hyderabad itinerary, inspected the budget, reordered a stop, downloaded the offline HTML pack, and found the saved trip after reloading. [Deployment run](https://github.com/akashbasina02-cloud/TourInsight/actions/runs/53115397548).
 
-The [browser-only portfolio demo](https://akashbasina02-cloud.github.io/TourInsight/) reuses the trip engine, bundled destination data, PlannerForm, BudgetView and TourInsight styling. It saves up to 20 trips in this browser, supports stop editing/reordering, exports an offline HTML plan and approximate calendar, and provides a rule-based trip assistant. Route order is schematic and not a navigation map. No backend, account, geocoding, weather provider, payment, live safety or SOS service is used.
+The [browser-only portfolio demo](https://akashbasina02-cloud.github.io/TourInsight/) now runs the original Home, TripResult and Dashboard components, preserving the travel photo, original typography, day-by-day itinerary, interactive explorer and trip-result tab layouts. A browser-local entity client replaces Express calls; it saves up to 20 trips, edits/reorders stops, recalculates budgets and downloads standalone HTML or approximate calendar plans. Earlier saved local demo trips migrate.
+
+The world explorer uses 177 bundled [Natural Earth](https://www.naturalearthdata.com/) country polygons with a clickable SVG fallback when WebGL is unavailable. Ten genuine destination photos are bundled for India's eight default destination cards, Tokyo and Paris. See [photo credits](public/images/photos.json). Additional Commons photo results are shown only with reusable licence metadata; representative or unavailable photos are labelled. Geo queries, weather, nearby data and route services may be unavailable or outdated and are best-effort. This is a guest edition, not a real account, booking, safety rating or emergency dispatch service. Enter public destinations only.
 
 To build it locally from this application folder:
 
@@ -205,7 +209,7 @@ Express serves the Vite build when `dist/` exists. Before public deployment, set
 
 [![Build](https://img.shields.io/badge/Vite%20Build-Passed-16A085?style=for-the-badge)](VERIFICATION.md)
 [![Lint](https://img.shields.io/badge/Strict%20Lint-Passed-1594BD?style=for-the-badge)](VERIFICATION.md)
-[![Test](https://img.shields.io/badge/Regression%20Tests-15%20Passed-DB2777?style=for-the-badge)](tests)
+[![Test](https://img.shields.io/badge/Regression%20Tests-18%20Passed-DB2777?style=for-the-badge)](tests)
 
 ```bash
 npm run lint
@@ -217,10 +221,10 @@ Verified locally on 1 January 2027:
 
 - Dependency installation and production build: passed, 1,688 modules transformed (full-stack build).
 - Strict lint: passed.
-- Fifteen tests: passed (six focused unit tests, five HTTP API integration tests and four Pages demo tests). Coverage includes record ownership, OTP format, return URLs, secret protection, concurrent writes, batch rollback, malformed request JSON and corrupt-store preservation.
+- Eighteen tests: passed (six focused unit tests, five HTTP API integration tests, four Pages planning tests and three guest-store tests). Coverage includes record ownership, OTP format, return URLs, secret protection, concurrent writes, batch rollback, malformed request JSON and corrupt-store preservation.
 - HTTP smoke checks: Express served the built UI and health endpoint successfully.
 
-See [VERIFICATION.md](VERIFICATION.md) for what was and was not tested. The large bundle warning remains an optimization opportunity. Full external-provider and full-stack browser end-to-end flows are not independently verified; the separate browser-only Pages demo passed the live interaction checks above.
+See [VERIFICATION.md](VERIFICATION.md) for what was and was not tested. The large bundle warning remains an optimization opportunity. Full external-provider and full-stack browser end-to-end flows are not independently verified; the earlier simplified browser edition passed the live interaction checks above. The restored original interface requires new deployed browser verification.
 
 ## Scope and future direction
 
