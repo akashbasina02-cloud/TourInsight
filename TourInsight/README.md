@@ -11,7 +11,7 @@
 [![React](https://img.shields.io/badge/React-Frontend-149ECA?style=for-the-badge&logo=react&logoColor=white)](src)
 [![Node.js](https://img.shields.io/badge/Node.js-Express%20API-339933?style=for-the-badge&logo=node.js&logoColor=white)](backend)
 [![MapLibre](https://img.shields.io/badge/MapLibre-Interactive%20Maps-7C3AED?style=for-the-badge)](src/components/TripMap.jsx)
-[![Tests](https://img.shields.io/badge/Verification-6%20Tests%20Passed-16A085?style=for-the-badge)](VERIFICATION.md)
+[![Tests](https://img.shields.io/badge/Verification-11%20Tests%20Passed-16A085?style=for-the-badge)](VERIFICATION.md)
 
 [Overview](#overview) · [Screens](#application-preview) · [Architecture](#architecture) · [Run locally](#run-locally) · [Verification](#verification)
 
@@ -96,7 +96,7 @@ flowchart TD
 | Map | MapLibre, OpenFreeMap, OSRM and OpenStreetMap |
 | Trip engine | Itinerary, transport and budget estimates, geocoding, weather and calendar export |
 | Server | Express, JSON API, token-based authentication and ownership checks |
-| Storage | Local JSON development store created automatically |
+| Storage | Local JSON development store; serialized read-modify-write and atomic replacement |
 | Assistant | Optional Gemini, deterministic fallback and user-confirmed itinerary changes |
 | Offline | Browser snapshots and downloadable standalone HTML; no live offline map tiles |
 
@@ -114,7 +114,7 @@ flowchart TD
 | [backend/lib](backend/lib) | Authentication, entity permissions, persistence and mail |
 | [backend/functions](backend/functions) | Contextual assistant and destination images |
 | [backend/schemas](backend/schemas) | Ten entity schemas, including trips, stops, guides and users |
-| [tests](tests) | Focused authentication and ownership regression tests |
+| [tests](tests) | Authentication, ownership and HTTP persistence integration tests |
 | [TourInsight_Images](TourInsight_Images) | Original logo and thirteen screenshots |
 
 ### API overview
@@ -160,6 +160,7 @@ Use [the example environment file](.env.example); never commit your real `.env`.
 | SMTP settings | Optional; development OTP/reset messages appear in the backend terminal without SMTP |
 | Google OAuth | Optional; supply client ID, secret and matching callback URL |
 | Gemini key and model | Optional; without a key the assistant uses rule-based answers |
+| `DATA_FILE` | Optional local JSON database path; defaults to `backend/data/database.json` |
 
 Production build:
 
@@ -174,7 +175,7 @@ Express serves the Vite build when `dist/` exists. Before public deployment, set
 
 [![Build](https://img.shields.io/badge/Vite%20Build-Passed-16A085?style=for-the-badge)](VERIFICATION.md)
 [![Lint](https://img.shields.io/badge/Strict%20Lint-Passed-1594BD?style=for-the-badge)](VERIFICATION.md)
-[![Test](https://img.shields.io/badge/Regression%20Tests-6%20Passed-DB2777?style=for-the-badge)](tests)
+[![Test](https://img.shields.io/badge/Regression%20Tests-11%20Passed-DB2777?style=for-the-badge)](tests)
 
 ```bash
 npm run lint
@@ -186,14 +187,14 @@ Verified locally on 1 January 2027:
 
 - Dependency installation and production build: passed, 1,687 modules transformed.
 - Strict lint: passed.
-- Six regression tests: passed; focused on ownership, metadata, query helpers, OTP format, safe return URLs and production secret protection.
+- Eleven tests: passed (six focused unit tests and five HTTP API integration tests). Coverage includes record ownership, OTP format, return URLs, secret protection, concurrent writes, batch rollback, malformed request JSON and corrupt-store preservation.
 - HTTP smoke checks: Express served the built UI and health endpoint successfully.
 
 See [VERIFICATION.md](VERIFICATION.md) for what was and was not tested. The large bundle warning remains an optimization opportunity. Full external-provider and browser end-to-end flows are not independently verified.
 
 ## Scope and future direction
 
-The local JSON store is deliberately a development prototype. No live booking, payment processing, emergency dispatch, blockchain-based ticket verification or certified safety service is implemented. Offline weather and route information are saved snapshots; live services require connectivity. A future version could add a durable database, secure production deployment, booking integrations, multilingual support, and more advanced offline routing.
+The local JSON store is deliberately a single-process development prototype. Mutations run in sequence and atomically replace the file only after a successful transaction. Invalid existing storage produces a controlled error, not an empty database. This is not a multi-process transactional database or a substitute for backups. No live booking, payment processing, emergency dispatch, blockchain-based ticket verification or certified safety service is implemented. Offline weather and route information are saved snapshots; live services require connectivity. A future version could add a durable database, secure production deployment, booking integrations, multilingual support, and more advanced offline routing.
 
 ---
 
