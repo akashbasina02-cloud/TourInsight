@@ -20,6 +20,14 @@ const PORT = Number(process.env.PORT || 8787);
 const APP_ORIGIN = process.env.APP_ORIGIN || `http://localhost:5173`;
 const JWT_SECRET = process.env.JWT_SECRET || 'development-only-change-me';
 
+// Express 4 does not forward rejected async route promises automatically.
+function asyncRoute(method, route, ...handlers) {
+  app[method](route, ...handlers.map(handler => (req, res, next) => {
+    Promise.resolve().then(() => handler(req, res, next)).catch(next);
+  }));
+}
+
+
 app.use(cors({ origin: true, credentials: true }));
 app.use(express.json({ limit: '2mb' }));
 app.use(cookieParser());
@@ -35,7 +43,7 @@ async function sendOtpEmail(user, code) {
   await sendMail({ to:user.email, subject:'Your TourInsight verification code', text:`Your TourInsight verification code is ${code}. It expires in 15 minutes.`, html:`<p>Your TourInsight verification code is <strong>${code}</strong>.</p><p>It expires in 15 minutes.</p>` });
 }
 
-app.post('/api/auth/register', async (req,res) => {
+asyncRoute('post', '/api/auth/register', async (req,res) => {
   const email = normalizeEmail(req.body?.email), password = String(req.body?.password || '');
   if (!/^\S+@\S+\.\S+$/.test(email)) return res.status(400).json({ error:'Enter a valid email address' });
   if (password.length < 6) return res.status(400).json({ error:'Password must be at least 6 characters' });
@@ -58,7 +66,7 @@ app.post('/api/auth/register', async (req,res) => {
   res.status(201).json({ ok:true, verification_required:true });
 });
 
-app.post('/api/auth/verify-otp', async (req,res) => {
+asyncRoute('post', '/api/auth/verify-otp', async (req,res) => {
   const email = normalizeEmail(req.body?.email), code = String(req.body?.otpCode || '');
   try {
     const user = await mutateDb((db) => {
@@ -70,23 +78,23 @@ app.post('/api/auth/verify-otp', async (req,res) => {
   } catch (e) { res.status(e.status || 500).json({ error:e.message }); }
 });
 
-app.post('/api/auth/resend-otp', async (req,res) => {
+asyncRoute('post', '/api/auth/resend-otp', async (req,res) => {
   const email = normalizeEmail(req.body?.email), code = otpCode(); let user = null;
   await mutateDb((db) => { const u = db.User.find((x)=>x.email===email && !x.verified); if (!u) return; u.otp_code_hash=otpHash(code); u.otp_expires_at=new Date(Date.now()+15*60*1000).toISOString(); u.updated_date=now(); user=u; });
   if (user) await sendOtpEmail(user, code);
   res.json({ ok:true });
 });
 
-app.post('/api/auth/login', async (req,res) => {
+asyncRoute('post', '/api/auth/login', async (req,res) => {
   const email = normalizeEmail(req.body?.email), password = String(req.body?.password || '');
   const db = await readDb(); const user = db.User.find((u)=>u.email===email);
   if (!user || !user.verified || !(await bcrypt.compare(password, user.password_hash || ''))) return res.status(401).json({ error:'Invalid email or password' });
   res.json(authPayload(res, user));
 });
-app.get('/api/auth/me', async (req,res) => { const user = await optionalUser(req); if (!user) return res.status(401).json({ error:'Authentication required', reason:'auth_required' }); res.json(publicUser(user)); });
+asyncRoute('get', '/api/auth/me', async (req,res) => { const user = await optionalUser(req); if (!user) return res.status(401).json({ error:'Authentication required', reason:'auth_required' }); res.json(publicUser(user)); });
 app.post('/api/auth/logout', (req,res) => { clearSession(res); res.json({ ok:true }); });
 
-app.post('/api/auth/request-password-reset', async (req,res) => {
+asyncRoute('post', '/api/auth/request-password-reset', async (req,res) => {
   const email = normalizeEmail(req.body?.email); const db = await readDb(); const user = db.User.find((u)=>u.email===email && u.verified);
   if (user) {
     const raw = randomToken(24); const expires = new Date(Date.now()+30*60*1000).toISOString();
@@ -96,7 +104,7 @@ app.post('/api/auth/request-password-reset', async (req,res) => {
   }
   res.json({ ok:true });
 });
-app.post('/api/auth/reset-password', async (req,res) => {
+asyncRoute('post', '/api/auth/reset-password', async (req,res) => {
   const resetToken = String(req.body?.resetToken || ''), newPassword = String(req.body?.newPassword || '');
   if (newPassword.length < 6) return res.status(400).json({ error:'Password must be at least 6 characters' });
   try {
@@ -115,7 +123,7 @@ app.get('/api/auth/google', (req,res) => {
   url.searchParams.set('client_id', process.env.GOOGLE_CLIENT_ID); url.searchParams.set('redirect_uri', callback); url.searchParams.set('response_type','code'); url.searchParams.set('scope','openid email profile'); url.searchParams.set('state',state); url.searchParams.set('prompt','select_account');
   res.redirect(url.toString());
 });
-app.get('/api/auth/google/callback', async (req,res) => {
+asyncRoute('get', '/api/auth/google/callback', async (req,res) => {
   try {
     const state = verifyToken(String(req.query.state||'')); if(!state) throw new Error('Invalid OAuth state');
     const callback = process.env.GOOGLE_CALLBACK_URL || `${APP_ORIGIN.replace(/\/$/,'')}/api/auth/google/callback`;
@@ -128,35 +136,35 @@ app.get('/api/auth/google/callback', async (req,res) => {
 });
 
 // Entity API
-app.use('/api/entities', async (req,res,next) => { req.user = await optionalUser(req); next(); });
+asyncRoute('use', '/api/entities', async (req,res,next) => { req.user = await optionalUser(req); next(); });
 function entityOr404(req,res) { const entity=req.params.entity; if(!ENTITY_NAMES.has(entity)){res.status(404).json({error:'Unknown entity'});return null;} return entity; }
-app.get('/api/entities/:entity', async (req,res) => {
+asyncRoute('get', '/api/entities/:entity', async (req,res) => {
   const entity=entityOr404(req,res); if(!entity)return; const db=await readDb(); let filter={}; try{filter=req.query.filter?JSON.parse(req.query.filter):{};}catch{return res.status(400).json({error:'Invalid filter'});} let rows=(db[entity]||[]).filter((r)=>canRead(entity,r,req.user)&&matches(r,filter)); rows=sortRows(rows,String(req.query.sort||'')); rows=rows.slice(0,Math.min(500,Math.max(1,Number(req.query.limit||50)))); res.json(rows);
 });
-app.post('/api/entities/:entity/bulk', requireUser, async (req,res) => {
+asyncRoute('post', '/api/entities/:entity/bulk', requireUser, async (req,res) => {
   const entity=entityOr404(req,res); if(!entity)return; if(!canCreate(entity,req.user))return res.status(403).json({error:'Forbidden'}); const records=Array.isArray(req.body?.records)?req.body.records.slice(0,100):[]; const created=await mutateDb((db)=>records.map((data)=>{const r=makeRecord(data,req.user);db[entity].push(r);return r;})); res.status(201).json(created);
 });
-app.patch('/api/entities/:entity/bulk-update', requireUser, async (req,res) => {
+asyncRoute('patch', '/api/entities/:entity/bulk-update', requireUser, async (req,res) => {
   const entity=entityOr404(req,res); if(!entity)return; const records=Array.isArray(req.body?.records)?req.body.records.slice(0,100):[]; try{const updated=await mutateDb((db)=>records.map((patch)=>{const r=db[entity].find((x)=>x.id===patch.id);if(!r)throw Object.assign(new Error(`Record ${patch.id} not found`),{status:404});if(!canUpdate(entity,r,req.user))throw Object.assign(new Error('Forbidden'),{status:403});Object.assign(r,{...patch,id:r.id,created_by_id:r.created_by_id,created_date:r.created_date,updated_date:now()});return r;}));res.json(updated);}catch(e){res.status(e.status||500).json({error:e.message});}
 });
-app.post('/api/entities/:entity/delete-many', requireUser, async (req,res) => {
+asyncRoute('post', '/api/entities/:entity/delete-many', requireUser, async (req,res) => {
   const entity=entityOr404(req,res); if(!entity)return; const query=req.body?.query||{}; try{const count=await mutateDb((db)=>{let n=0;db[entity]=db[entity].filter((r)=>{if(matches(r,query)){if(!canDelete(entity,r,req.user))throw Object.assign(new Error('Forbidden'),{status:403});n++;return false;}return true;});return n;});res.json({deleted:count});}catch(e){res.status(e.status||500).json({error:e.message});}
 });
-app.get('/api/entities/:entity/:recordId', async (req,res) => { const entity=entityOr404(req,res);if(!entity)return;const db=await readDb();const r=db[entity].find((x)=>x.id===req.params.recordId);if(!r||!canRead(entity,r,req.user))return res.status(404).json({error:'Record not found'});res.json(r); });
-app.post('/api/entities/:entity', requireUser, async (req,res) => {
+asyncRoute('get', '/api/entities/:entity/:recordId', async (req,res) => { const entity=entityOr404(req,res);if(!entity)return;const db=await readDb();const r=db[entity].find((x)=>x.id===req.params.recordId);if(!r||!canRead(entity,r,req.user))return res.status(404).json({error:'Record not found'});res.json(r); });
+asyncRoute('post', '/api/entities/:entity', requireUser, async (req,res) => {
   const entity=entityOr404(req,res);if(!entity)return;if(!canCreate(entity,req.user))return res.status(403).json({error:'Forbidden'});const r=await mutateDb((db)=>{const row=makeRecord(req.body||{},req.user);db[entity].push(row);return row;});
   if(entity==='GuideReview'){await mutateDb((db)=>{const rs=db.GuideReview.filter((x)=>x.guide_id===r.guide_id);const g=db.Guide.find((x)=>x.id===r.guide_id);if(g&&rs.length){g.rating=Math.round((rs.reduce((n,x)=>n+Number(x.rating||0),0)/rs.length)*10)/10;g.updated_date=now();}});}
   res.status(201).json(r);
 });
-app.patch('/api/entities/:entity/:recordId', requireUser, async (req,res) => {
+asyncRoute('patch', '/api/entities/:entity/:recordId', requireUser, async (req,res) => {
   const entity=entityOr404(req,res);if(!entity)return;try{const r=await mutateDb((db)=>{const row=db[entity].find((x)=>x.id===req.params.recordId);if(!row)throw Object.assign(new Error('Record not found'),{status:404});if(!canUpdate(entity,row,req.user))throw Object.assign(new Error('Forbidden'),{status:403});Object.assign(row,{...req.body,id:row.id,created_by_id:row.created_by_id,created_date:row.created_date,updated_date:now()});return row;});res.json(r);}catch(e){res.status(e.status||500).json({error:e.message});}
 });
-app.delete('/api/entities/:entity/:recordId', requireUser, async (req,res) => {
+asyncRoute('delete', '/api/entities/:entity/:recordId', requireUser, async (req,res) => {
   const entity=entityOr404(req,res);if(!entity)return;try{await mutateDb((db)=>{const i=db[entity].findIndex((x)=>x.id===req.params.recordId);if(i<0)throw Object.assign(new Error('Record not found'),{status:404});if(!canDelete(entity,db[entity][i],req.user))throw Object.assign(new Error('Forbidden'),{status:403});db[entity].splice(i,1);});res.json({ok:true});}catch(e){res.status(e.status||500).json({error:e.message});}
 });
 
-app.post('/api/functions/chatAssistant', requireUser, async (req,res)=>{ try{res.json(await chatAssistant(req.body||{}));}catch(e){res.status(e.status||500).json({error:e.message||'Assistant failed'});} });
-app.post('/api/functions/destinationImageLookup', async (req,res)=>{ try{res.json(await destinationImageLookup(req.body||{}));}catch(e){res.status(500).json({error:e.message||'Image lookup failed'});} });
+asyncRoute('post', '/api/functions/chatAssistant', requireUser, async (req,res)=>{ try{res.json(await chatAssistant(req.body||{}));}catch(e){res.status(e.status||500).json({error:e.message||'Assistant failed'});} });
+asyncRoute('post', '/api/functions/destinationImageLookup', async (req,res)=>{ try{res.json(await destinationImageLookup(req.body||{}));}catch(e){res.status(500).json({error:e.message||'Image lookup failed'});} });
 
 const dist = path.join(__dirname, '..', 'dist');
 if (fs.existsSync(dist)) {
@@ -164,5 +172,13 @@ if (fs.existsSync(dist)) {
   app.get('*', (req,res,next)=>{ if(req.path.startsWith('/api/'))return next(); res.sendFile(path.join(dist,'index.html')); });
 }
 
-app.use((err,req,res,_next)=>{ console.error(err); res.status(500).json({error:'Internal server error'}); });
-app.listen(PORT,()=>console.log(`TourInsight server listening on http://localhost:${PORT}`));
+app.use((err,req,res,_next)=>{
+  if (err.status === 400) return res.status(400).json({ error: 'Invalid request body' });
+  if (err.status === 413) return res.status(413).json({ error: 'Request body too large' });
+  console.error(err.message || 'Internal server error');
+  res.status(500).json({error:'Internal server error'});
+});
+export { app };
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  app.listen(PORT,()=>console.log(`TourInsight server listening on http://localhost:${PORT}`));
+}
