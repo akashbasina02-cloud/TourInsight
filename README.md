@@ -1,5 +1,10 @@
 # TourInsight
 
+<p align="center"><a href="https://akashbasina02-cloud.github.io/TourInsight/"><img src="readme-overview.svg" width="100%" alt="TOURINSIGHT: 15 Tests passed; 02 Build editions; 20 Local trips max"/></a></p>
+
+[![Try: Live demo](https://img.shields.io/badge/Try-Live%20demo-16A085?style=for-the-badge)](https://akashbasina02-cloud.github.io/TourInsight/) [![Inspect: Open application](https://img.shields.io/badge/Inspect-Open%20application-7C3AED?style=for-the-badge)](TourInsight/README.md) [![CI: Verified run](https://img.shields.io/badge/CI-Verified%20run-DB2777?style=for-the-badge)](https://github.com/akashbasina02-cloud/TourInsight/actions/runs/53115397548)
+
+
 > **Start here.** The complete runnable app, source code and technical README are inside the [TourInsight application folder](TourInsight/README.md). You can review the overview below without opening another folder.
 
 **Smart, Safe & Personalized Travel Companion**
@@ -11,6 +16,8 @@
 [![React](https://img.shields.io/badge/Frontend-React-149ECA?style=for-the-badge&logo=react&logoColor=white)](TourInsight/src) [![Node](https://img.shields.io/badge/API-Node.js%20%2F%20Express-339933?style=for-the-badge&logo=node.js&logoColor=white)](TourInsight/backend) [![Maps](https://img.shields.io/badge/Maps-MapLibre-3B82F6?style=for-the-badge)](TourInsight/src/components) [![Docs](https://img.shields.io/badge/Open-Application%20README-7C3AED?style=for-the-badge)](TourInsight/README.md) [![Verification](https://img.shields.io/badge/Build%20%2B%20Tests-Verified-16A085?style=for-the-badge)](TourInsight/VERIFICATION.md)
 
 A full-stack prototype bringing destination discovery, itinerary and budget planning, interactive maps, nearby essentials, weather, guides, safety guidance and offline trip information into one workflow.
+
+> **Two editions:** [Try the live browser edition](https://akashbasina02-cloud.github.io/TourInsight/) for a no-account experience, or [read the complete full-stack application guide](TourInsight/README.md) for architecture, API, configuration and source.
 
 ![Itinerary planning](TourInsight/TourInsight_Images/screenshots/itinerary-overview.png)
 
@@ -47,7 +54,7 @@ npm test
 npm run lint
 ```
 
-The Express API serves the Vite build if `dist/` exists. Production requires durable storage, HTTPS, reviewed authentication, provider policies and stronger abuse protections. See [verification notes](TourInsight/VERIFICATION.md). Verified 1 January 2027: production build, strict lint and **15 tests** passed, including five HTTP API integration tests and four Pages demo tests. The suite proves 15 concurrent authenticated trip creations persist, private trip ownership is enforced, a rejected bulk operation rolls back, corrupt storage is preserved, and malformed JSON returns a client error. Local HTTP smoke checks passed for the built application and API health route. External service flows and complete browser interaction remain unverified.
+The Express API serves the Vite build if `dist/` exists. Production requires durable storage, HTTPS, reviewed authentication, provider policies and stronger abuse protections. See [verification notes](TourInsight/VERIFICATION.md). Verified 1 January 2027: production build, strict lint and **15 tests** passed, including five HTTP API integration tests and four Pages demo tests. The suite proves 15 concurrent authenticated trip creations persist, private trip ownership is enforced, a rejected bulk operation rolls back, corrupt storage is preserved, and malformed JSON returns a client error. Local HTTP smoke checks passed for the built application and API health route. External providers and complete full-stack browser flows remain unverified. The public Pages demo was tested separately: a three-day Hyderabad itinerary was generated, budget displayed, a stop reordered, the offline HTML pack downloaded and the trip persisted after reload. [Successful deployment](https://github.com/akashbasina02-cloud/TourInsight/actions/runs/53115397548).
 
 ## GitHub Pages build
 
