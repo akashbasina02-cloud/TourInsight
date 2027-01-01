@@ -2,7 +2,11 @@
 
 > **Start here.** The complete runnable app, source code and technical README are inside the [TourInsight application folder](TourInsight/README.md). You can review the overview below without opening another folder.
 
-**Smart, Safe & Personalized Travel Companion** · Smart India Hackathon project (Travel & Tourism)
+**Smart, Safe & Personalized Travel Companion**
+
+[![Launch GitHub Pages demo](https://img.shields.io/badge/Launch-GitHub%20Pages-16A085?style=for-the-badge&logo=githubpages&logoColor=white)](https://akashbasina02-cloud.github.io/TourInsight/)
+
+> The GitHub Pages edition uses TourInsight's existing planning engine and visual components with browser-local trips, editable stops, a schematic route order, budget estimates and HTML/calendar downloads. No sign-in or server is required. Geographic maps, weather, booking, provider integrations, real safety assessments and external account flows are not part of this browser-only demo. The original full-stack application remains in the nested source folder. · Smart India Hackathon project (Travel & Tourism)
 
 [![React](https://img.shields.io/badge/Frontend-React-149ECA?style=for-the-badge&logo=react&logoColor=white)](TourInsight/src) [![Node](https://img.shields.io/badge/API-Node.js%20%2F%20Express-339933?style=for-the-badge&logo=node.js&logoColor=white)](TourInsight/backend) [![Maps](https://img.shields.io/badge/Maps-MapLibre-3B82F6?style=for-the-badge)](TourInsight/src/components) [![Docs](https://img.shields.io/badge/Open-Application%20README-7C3AED?style=for-the-badge)](TourInsight/README.md) [![Verification](https://img.shields.io/badge/Build%20%2B%20Tests-Verified-16A085?style=for-the-badge)](TourInsight/VERIFICATION.md)
 
@@ -43,7 +47,11 @@ npm test
 npm run lint
 ```
 
-The Express API serves the Vite build if `dist/` exists. Production requires durable storage, HTTPS, reviewed authentication, provider policies and stronger abuse protections. See [verification notes](TourInsight/VERIFICATION.md). Verified 1 January 2027: production build, strict lint and **11 tests** passed, including five HTTP API integration tests. The suite proves 15 concurrent authenticated trip creations persist, private trip ownership is enforced, a rejected bulk operation rolls back, corrupt storage is preserved, and malformed JSON returns a client error. Local HTTP smoke checks passed for the built application and API health route. External service flows and complete browser interaction remain unverified.
+The Express API serves the Vite build if `dist/` exists. Production requires durable storage, HTTPS, reviewed authentication, provider policies and stronger abuse protections. See [verification notes](TourInsight/VERIFICATION.md). Verified 1 January 2027: production build, strict lint and **15 tests** passed, including five HTTP API integration tests and four Pages demo tests. The suite proves 15 concurrent authenticated trip creations persist, private trip ownership is enforced, a rejected bulk operation rolls back, corrupt storage is preserved, and malformed JSON returns a client error. Local HTTP smoke checks passed for the built application and API health route. External service flows and complete browser interaction remain unverified.
+
+## GitHub Pages build
+
+The browser-only edition is built from the nested app using `npm ci` and `npm run build -- --mode pages`. The workflow [Deploy TourInsight Pages demo](.github/workflows/pages-demo.yml) publishes that static output to GitHub Pages when configured with GitHub Actions as the Pages source. The standard `npm run build` / `npm start` commands still build and serve the full-stack application.
 
 ## Architecture
 
