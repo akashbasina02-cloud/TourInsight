@@ -19,7 +19,7 @@ A full-stack prototype bringing destination discovery, itinerary and budget plan
 | Travel support | Open-Meteo forecast snapshots, OpenStreetMap nearby services and geocoding |
 | Assistant | Optional Gemini integration with rule-based fallback; explicit confirmation before itinerary changes |
 | Offline | Downloadable standalone HTML pack with saved itinerary, budget, map snapshot and emergency information |
-| Accounts | Email/password, OTP verification, password reset, optional Google sign-in, JSON persistence |
+| Accounts | Email/password, OTP verification, password reset, optional Google sign-in, JSON persistence with serialized atomic mutations |
 
 ## Run locally
 
@@ -43,11 +43,11 @@ npm test
 npm run lint
 ```
 
-The Express API serves the Vite build if `dist/` exists. Production requires durable storage, HTTPS, reviewed authentication, provider policies and stronger abuse protections. See [verification notes](TourInsight/VERIFICATION.md). Verified 1 January 2027: npm install, production build, strict lint and six focused backend regression tests passed. Local HTTP smoke checks passed for the built application and API health route. Tests cover record ownership, query helpers, OTP format, safe return URLs and production default-secret rejection; external service flows and complete browser interaction remain unverified.
+The Express API serves the Vite build if `dist/` exists. Production requires durable storage, HTTPS, reviewed authentication, provider policies and stronger abuse protections. See [verification notes](TourInsight/VERIFICATION.md). Verified 1 January 2027: production build, strict lint and **11 tests** passed, including five HTTP API integration tests. The suite proves 15 concurrent authenticated trip creations persist, private trip ownership is enforced, a rejected bulk operation rolls back, corrupt storage is preserved, and malformed JSON returns a client error. Local HTTP smoke checks passed for the built application and API health route. External service flows and complete browser interaction remain unverified.
 
 ## Architecture
 
-React/Vite UI → Express API → JSON-backed development store. Public mapping, geocoding, weather and image providers supply travel data; Gemini is optional. Budget values are estimates, the risk indicator is heuristic (not a certified safety assessment), and offline data is a saved snapshot rather than live services.
+React/Vite UI → Express API → JSON-backed development store with single-process serialized mutations and atomic file replacement. Public mapping, geocoding, weather and image providers supply travel data; Gemini is optional. Budget values are estimates, the risk indicator is heuristic (not a certified safety assessment), and offline data is a saved snapshot rather than live services.
 
 [Application folder](TourInsight) • [Technical documentation](TourInsight/README.md) • [Frontend](TourInsight/src) • [API](TourInsight/backend) • [Tests](TourInsight/tests) • [Screenshots](TourInsight/TourInsight_Images/screenshots)
 
