@@ -9,7 +9,7 @@ const INTERESTS = [
 const today = () => new Date().toISOString().slice(0,10);
 const defaults = { origin:'', destination:'', start_date:today(), days:3, travellers:1, pace:3, transport_mode:'flight', hotel_preference:'standard', custom_budget:'', interests:['history','food'], women_travelling:false, guide_requested:false };
 
-export default function PlannerForm({ initial = {}, resetSignal = 0, onGenerate, generating, status }) {
+export default function PlannerForm({ initial = {}, resetSignal = 0, onGenerate, generating, status, demo = false }) {
   const [form, setForm] = useState({ ...defaults, ...initial });
   useEffect(() => { setForm((f) => ({ ...defaults, ...f, ...initial })); }, [resetSignal, initial]);
   const destData = useMemo(() => findDestinationData(form.destination), [form.destination]);
@@ -19,7 +19,7 @@ export default function PlannerForm({ initial = {}, resetSignal = 0, onGenerate,
   return <div className="rounded-2xl bg-card p-5 text-card-foreground shadow-2xl sm:p-7">
     <div className="mb-1 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#1E6B69]"><Sparkles className="h-4 w-4" /> Smart Trip Planner</div>
     <h2 className="font-heading text-2xl font-semibold sm:text-3xl">Build a personalized trip in minutes.</h2>
-    <p className="mt-2 text-sm text-muted-foreground">Your inputs drive a deterministic itinerary, planning budget, route and weather snapshot. Live booking prices are not invented.</p>
+    <p className="mt-2 text-sm text-muted-foreground">{demo ? 'Your inputs drive a deterministic itinerary and budget estimate. No account, live fares, forecast or external geocoding is used in this demo.' : 'Your inputs drive a deterministic itinerary, planning budget, route and weather snapshot. Live booking prices are not invented.'}</p>
     <form onSubmit={submit} className="mt-6 grid gap-4 md:grid-cols-2">
       <Field label="Starting location"><input value={form.origin} onChange={(e)=>set('origin',e.target.value)} placeholder="Visakhapatnam" className="ti-input" /></Field>
       <Field label="Destination"><input required value={form.destination} onChange={(e)=>set('destination',e.target.value)} placeholder="Hyderabad" className="ti-input" /></Field>
