@@ -1,3 +1,4 @@
+import { createPagesClient } from '@/lib/pagesClient';
 const API_BASE = import.meta.env.VITE_API_BASE_URL || '';
 const TOKEN_KEY = 'tourinsight.auth.token';
 
@@ -74,7 +75,7 @@ const entities = new Proxy({}, {
   },
 });
 
-export const appClient = {
+export const appClient = import.meta.env.MODE === 'pages' ? createPagesClient() : {
   auth: {
     async me() { return request('/api/auth/me'); },
     async isAuthenticated() {
